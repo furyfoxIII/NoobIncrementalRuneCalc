@@ -373,6 +373,42 @@
         "Powerful Duelist":     ["#9e86ff", "#2b24ff", "#957eff"],
         "Powerful Champion":    ["#73acfc", "#2ac0fa", "#aa9fff"],
 
+        // ---- Realm 7: Sakura ----
+        "Bud":              ["#d8f2c4"],
+        "Blossom":          ["#ffb0e8"],
+        "Petal":            ["#ff86e6"],
+        "Bloom":            ["#ff4fd6"],
+        "Hanami":           ["#f08cff"],
+        "Spring Breeze":    ["#e6b4f4"],
+        "Cherry Spirit":    ["#e23cff"],
+        "Eternal Sakura":   ["#ffd49a", "#ff9a5c"],
+        "Cherry Blossom":   ["#ff3cdc", "#ff9ad6"],
+        "Divine Petals":    ["#ffe6f6", "#ffa6e0"],
+
+        // ---- Realm 7: Torii ----
+        "Gate":                 ["#ff5a3c", "#ff2a1a"],
+        "Shrine":               ["#ff9a72", "#ff6a50"],
+        "Lantern":              ["#ffd27a", "#ffb04a"],
+        "Offering":             ["#ffb02a", "#ff7a0a"],
+        "Sacred Rope":          ["#f6d8c4", "#e0a890"],
+        "Kami":                 ["#ff8ab4", "#ffd0e4"],
+        "Divine Gate":          ["#ffc21a", "#ff8a0a"],
+        "Torii Lord":           ["#ff8a0a", "#ffd21a", "#ff5a0a"],
+        "Destiny":              ["#ff7aa8", "#ffb4d0"],
+        "The True Path":        ["#12b8d8", "#2a9af0"],
+
+        // ---- Realm 7: Bushido ----
+        "Honor":                ["#e8e0ff"],
+        "Discipline":           ["#7a8cff"],
+        "Courage":              ["#ffa070"],
+        "Loyalty":              ["#6ad0b8"],
+        "Katana":               ["#a8a0d8", "#d8d0f0"],
+        "Ronin":                ["#8a5cf0", "#6a3cd0"],
+        "Shogun":               ["#ffc21a", "#ff8a0a"],
+        "Way of the Warrior":   ["#fff0d8", "#ffc890"],
+        "Fight Strategy":       ["#ff1a1a", "#d00000"],
+        "Eternal Style":        ["#e040ff", "#ff5af0"],
+
         // ---- Event: Football ----
         "Scuff":         ["#debdd4"],
         "Fade":          ["#cd752d"],

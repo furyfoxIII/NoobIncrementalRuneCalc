@@ -2302,6 +2302,227 @@ RS.RuneDatabase = [
     },
 
     {
+        name: "Realm 7",
+        openingRunes: [
+            {
+                name: "Sakura",
+
+                cost: {
+                    currency: "SakuraPetals",
+                    amount: "1T"
+                },
+
+                drops: [
+                    {
+                        name: "Bud",
+                        baseChance: "1.01",
+                        type: "Basic",
+                        cap: "1.01"
+                    },
+
+                    {
+                        name: "Blossom",
+                        baseChance: "1SpVt",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Petal",
+                        baseChance: "1UTg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Bloom",
+                        baseChance: "1QnTg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Hanami",
+                        baseChance: "1NoTg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Spring Breeze",
+                        baseChance: "1Tqg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Cherry Spirit",
+                        baseChance: "1Spqg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Eternal Sakura",
+                        baseChance: "1UQg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Cherry Blossom",
+                        baseChance: "1QnQg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Divine Petals",
+                        baseChance: "25sg",
+                        type: "Basic"
+                    }
+                ]
+            },
+
+            {
+                name: "Torii",
+
+                cost: {
+                    currency: "ToriiSeals",
+                    amount: "5T"
+                },
+
+                drops: [
+                    {
+                        name: "Gate",
+                        baseChance: "1.01",
+                        type: "Basic",
+                        cap: "1.01"
+                    },
+
+                    {
+                        name: "Shrine",
+                        baseChance: "10SpVt",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Lantern",
+                        baseChance: "15UTg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Offering",
+                        baseChance: "22.5QnTg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Sacred Rope",
+                        baseChance: "35NoTg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Kami",
+                        baseChance: "52.5Tqg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Divine Gate",
+                        baseChance: "75Spqg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Torii Lord",
+                        baseChance: "120UQg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Destiny",
+                        baseChance: "175QnQg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "The True Path",
+                        baseChance: "250sg",
+                        type: "Basic"
+                    }
+                ]
+            },
+
+            {
+                name: "Bushido",
+
+                cost: {
+                    currency: "DojoScrolls",
+                    amount: "50Qd"
+                },
+
+                drops: [
+                    {
+                        name: "Honor",
+                        baseChance: "1.01",
+                        type: "Basic",
+                        cap: "1.01"
+                    },
+
+                    {
+                        name: "Discipline",
+                        baseChance: "1OcVt",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Courage",
+                        baseChance: "4TTg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Loyalty",
+                        baseChance: "15OcTg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Katana",
+                        baseChance: "55Tqg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Ronin",
+                        baseChance: "200Ocqg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Shogun",
+                        baseChance: "750TQg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Way of the Warrior",
+                        baseChance: "2.75OcQg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Fight Strategy",
+                        baseChance: "300Usg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Eternal Style",
+                        baseChance: "2.5Dsg",
+                        type: "Basic"
+                    }
+                ]
+            }
+        ]
+    },
+
+    {
         name: "Events",
         clones: false, // event runes have no clone mechanic
         openingRunes: [
