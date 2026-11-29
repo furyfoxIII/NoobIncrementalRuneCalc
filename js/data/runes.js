@@ -851,19 +851,19 @@ RS.RuneDatabase = [
 
                     {
                         name: "Stone Titan",
-                        baseChance: "10No",
+                        baseChance: "1.5No",
                         type: "Noobinial"
                     },
 
                     {
                         name: "Cave Guardian",
-                        baseChance: "7.5De",
+                        baseChance: "3De",
                         type: "Noobinial"
                     },
 
                     {
                         name: "Deep Spirit",
-                        baseChance: "250De",
+                        baseChance: "200De",
                         type: "Noobinial"
                     },
                 ]
@@ -924,7 +924,7 @@ RS.RuneDatabase = [
 
                     {
                         name: "Light Shard",
-                        baseChance: "32QdTg",
+                        baseChance: "32.5QdTg",
                         type: "Basic"
                     },
 
