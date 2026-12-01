@@ -56,8 +56,9 @@ Opening tab:
 - Drop Table & Effective Odds: every drop with its current odds and the
   average time to get one copy. The odds and the time come from the same
   model, so they always agree. (For pity drops the time is slightly shorter
-  than `1/odds / rate`, because the pity guarantee shortens the average; hover
-  the time pill for details.)
+  than `1/odds / rate`, because the pity guarantee shortens the average, unless
+  your bulk is far above the pity threshold, where pity fires at most once per
+  action and barely matters; hover the time pill for details.)
 
 Economy tab: enter an amount of currency to see how many individual runes
 it buys, how long that takes, and the expected copies of every drop.
@@ -136,6 +137,31 @@ E[T] = (1 - (1-p)^M) / p        (about 0.865 / p for rare drops, since M p = 2)
 ```
 
 computed with `exp(M * log1p(-p))` so it stays stable when `p` is 1e-60.
+
+**Bulk caps pity.** A pity guarantee can fire at most once per opening action.
+Opened one at a time the formula above is exact, and it stays exact while
+`bulk <= M`. With a bulk far above `M` (say a 1e111 bulk against a 1e91
+threshold) the uncapped formula would hand out thousands of forced drops per
+action, so the app caps it at one per action. Per action the uncapped process
+would give `lambda = bulk * extra_per_open / (1 - p)` forced drops; these are
+spread over `n = max(1, bulk / M)` slots, so the chance of at least one is
+`1 - (1 - lambda/n)^n`, and the success rate per open becomes
+
+```
+r = p + (1 - p) * P(forced) / bulk
+```
+
+That rate is expressed as an effective pity multiplier `m_eff`
+(`1/r = (1 - e^-m_eff) / p`, see `Pity.effectiveMultiplier` in
+`js/engine/pity.js`) so the mean, variance and percentile maths are reused
+unchanged. `m_eff` is `PITY_MULTIPLIER` for small bulk and grows with bulk, so
+at a huge bulk pity effectively switches off and Noobinial counts drop by the
+factor 1 - e^-2, about 13.5%. Both ends are exact; in between it is an
+approximation that matched a simulation of the capped process to within about
+1% (D = 50 and D = 400, bulk from 1 to 1000 D). How the real game handles
+pity inside a bulk action is not documented, so this models the
+"one forced drop per action" rule rather than something the developers
+have stated.
 
 ### 3. Copies, clones, time and cost
 

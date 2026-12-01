@@ -63,7 +63,7 @@
 
         var breakdown = openingRune.drops
             .map(function (drop) {
-                var expected = RS.Prediction.expectedCopiesFromTrials(drop, luckValue, totalTrials, openingRune);
+                var expected = RS.Prediction.expectedCopiesFromTrials(drop, luckValue, totalTrials, openingRune, predictionResult.bulk);
                 return { drop: drop, wholeCount: RS.Numbers.floorNear(expected) };
             })
             .filter(function (entry) { return entry.wholeCount.gt(0); });

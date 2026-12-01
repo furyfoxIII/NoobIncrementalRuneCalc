@@ -30,7 +30,7 @@
             var isNoobinial = drop.type === "Noobinial";
             var nameStyle = RS.RarityColor.styleForDrop(drop);
 
-            var expectedTrials = RS.Prediction.expectedTrialsPerSuccess(drop, luck, rune);
+            var expectedTrials = RS.Prediction.expectedTrialsPerSuccess(drop, luck, rune, bulk);
             var avgSeconds = runesPerSecond.gt(0) ? expectedTrials.div(runesPerSecond) : new BigNumber(Infinity);
             var avgTimeText = formatAvgTime(avgSeconds);
 
@@ -45,8 +45,13 @@
 
             var pillTitle = "Average time to get one copy at these odds";
             if (isNoobinial) {
+                var pityAt = RS.Pity.threshold(drop, luck, rune);
                 pillTitle += " (includes the pity guarantee after " +
-                    RS.Numbers.formatNamed(RS.Pity.threshold(drop, luck, rune)) + " opens, so it is a little shorter than 1/odds \u00f7 rate)";
+                    RS.Numbers.formatNamed(pityAt) + " opens, so it is a little shorter than 1/odds \u00f7 rate";
+                if (bulk.gt(pityAt)) {
+                    pillTitle += "; with this bulk pity can only fire once per opening action, so it barely changes the average";
+                }
+                pillTitle += ")";
             }
 
             var row = document.createElement("div");

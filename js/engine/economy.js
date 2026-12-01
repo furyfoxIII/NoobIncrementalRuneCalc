@@ -45,7 +45,7 @@
         var dropList = openingRune.drops;
         for (var i = 0; i < dropList.length; i++) {
             var drop = dropList[i];
-            var expected = RS.Prediction.expectedCopiesFromTrials(drop, luckValue, totalTrials, openingRune);
+            var expected = RS.Prediction.expectedCopiesFromTrials(drop, luckValue, totalTrials, openingRune, bulk);
             expectedGains.push({
                 name: drop.name,
                 type: drop.type,

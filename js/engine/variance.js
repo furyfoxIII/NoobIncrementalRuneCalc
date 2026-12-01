@@ -67,12 +67,12 @@
     // rearranges back to the original bracket). M*p is a well-conditioned
     // product (a huge number times a tiny one, not a subtraction of two
     // huge ones), so this form stays accurate at any scale.
-    Variance.singleTrialStats = function (drop, luckValue, openingRune) {
+    Variance.singleTrialStats = function (drop, luckValue, openingRune, bulk) {
         // Clamp to 1 (a chance can't exceed certainty), matching
         // Prediction.expectedTrialsPerSuccess; with huge Luck an uncapped
         // drop's raw chance could otherwise come out above 1.
         var p = BigNumber.min(1, RS.Luck.normalizedChance(drop, luckValue, openingRune));
-        var M = RS.Pity.threshold(drop, luckValue, openingRune);
+        var M = RS.Pity.threshold(drop, luckValue, openingRune, bulk);
         var one = new BigNumber(1);
         var q = one.minus(p);
 
@@ -108,8 +108,8 @@
     // Mean / variance / stdDev of the TOTAL individual rune-opens needed
     // for `copies` copies (ceil(copies / 2) successes, see clones.js).
     // All BigNumbers.
-    Variance.totalTrialsStats = function (drop, luckValue, copies, openingRune) {
-        var single = Variance.singleTrialStats(drop, luckValue, openingRune);
+    Variance.totalTrialsStats = function (drop, luckValue, copies, openingRune, bulk) {
+        var single = Variance.singleTrialStats(drop, luckValue, openingRune, bulk);
         var successesNeeded = RS.Clones.successesNeeded(copies, openingRune);
         var variance = successesNeeded.times(single.variance);
 
@@ -202,12 +202,12 @@
     // for astronomically small p. No approximation is involved; this is
     // used instead of the Gamma fit whenever exactly one success is needed
     // (the fit is weakest there, with shape parameter ~1).
-    Variance.singleCopyQuantile = function (drop, luckValue, u, openingRune) {
+    Variance.singleCopyQuantile = function (drop, luckValue, u, openingRune, bulk) {
         var p = BigNumber.min(1, RS.Luck.normalizedChance(drop, luckValue, openingRune));
         if (!p.gt(0)) return new BigNumber(Infinity);
         if (p.gte(1)) return new BigNumber(1);
 
-        var M = RS.Pity.threshold(drop, luckValue, openingRune);
+        var M = RS.Pity.threshold(drop, luckValue, openingRune, bulk);
         // The ratio can land a hair above an integer from float noise when
         // u coincides with a CDF step (e.g. u == p), so shave a relative
         // 1e-12 before taking the ceiling.
@@ -314,17 +314,19 @@
 
     // Returns the exact quantile (BigNumber of opens) when this case is
     // covered (2+ integer copies, rare odds), or null to fall back.
-    function exactSmallCountQuantile(drop, luckValue, copies, u, openingRune) {
+    function exactSmallCountQuantile(drop, luckValue, copies, u, openingRune, bulk) {
         var X = BigNumber.from(copies).toNumber();
         if (!(X >= 2) || Math.floor(X) !== X) return null;
 
         var chance = BigNumber.min(1, RS.Luck.normalizedChance(drop, luckValue, openingRune));
         if (!chance.gt(0) || chance.gt(EXACT_MAX_CHANCE)) return null;
 
-        var hasPity = RS.Pity.threshold(drop, luckValue, openingRune).isFinite();
+        var hasPity = RS.Pity.threshold(drop, luckValue, openingRune, bulk).isFinite();
         if (X > (hasPity ? EXACT_MAX_SUCCESSES_PITY : EXACT_MAX_SUCCESSES_NO_PITY)) return null;
 
-        var cap = hasPity ? RS.Config.PITY_MULTIPLIER : null;
+        // Effective multiplier: PITY_MULTIPLIER for small bulk, larger when
+        // the one-forced-drop-per-action cap weakens pity (see pity.js).
+        var cap = hasPity ? RS.Pity.effectiveMultiplier(drop, luckValue, openingRune, bulk) : null;
         return new BigNumber(sumQuantile(X, cap, u)).div(chance);
     }
 
@@ -336,18 +338,18 @@
     //   * many successes / common odds -> the Gamma approximation described
     //     above
     // All three were checked against Monte Carlo simulation.
-    Variance.totalTrialsPercentile = function (drop, luckValue, copies, p, openingRune) {
+    Variance.totalTrialsPercentile = function (drop, luckValue, copies, p, openingRune, bulk) {
         var successes = RS.Clones.successesNeeded(copies, openingRune);
         if (successes.eq(1)) {
-            return Variance.singleCopyQuantile(drop, luckValue, p, openingRune);
+            return Variance.singleCopyQuantile(drop, luckValue, p, openingRune, bulk);
         }
-        var exact = exactSmallCountQuantile(drop, luckValue, successes, p, openingRune);
+        var exact = exactSmallCountQuantile(drop, luckValue, successes, p, openingRune, bulk);
         if (exact) {
             var floorBound = successes;
-            var ceilBound = floorBound.times(RS.Pity.threshold(drop, luckValue, openingRune));
+            var ceilBound = floorBound.times(RS.Pity.threshold(drop, luckValue, openingRune, bulk));
             return BigNumber.max(floorBound, BigNumber.min(exact, ceilBound));
         }
-        var stats = Variance.totalTrialsStats(drop, luckValue, copies, openingRune);
+        var stats = Variance.totalTrialsStats(drop, luckValue, copies, openingRune, bulk);
         var value = Variance.gammaQuantile(stats.mean, stats.variance, p);
 
         // Hard sanity bounds, not the primary source of the estimate
@@ -358,7 +360,7 @@
         // this range in ordinary cases; these just protect against
         // approximation error at extreme percentiles.
         var lowerBound = successes;
-        var M = RS.Pity.threshold(drop, luckValue, openingRune);
+        var M = RS.Pity.threshold(drop, luckValue, openingRune, bulk);
         var upperBound = lowerBound.times(M);
         return BigNumber.max(lowerBound, BigNumber.min(value, upperBound));
     };
