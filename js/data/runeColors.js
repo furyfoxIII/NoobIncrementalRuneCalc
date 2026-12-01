@@ -409,6 +409,18 @@
         "Fight Strategy":       ["#ff1a1a", "#d00000"],
         "Eternal Style":        ["#e040ff", "#ff5af0"],
 
+        // ---- Realm 7: Oni ----
+        "Horn":                 ["#ff7a7a", "#ff9a9a"],
+        "Club":                 ["#f09060", "#ffb088"],
+        "Mask":                 ["#ffd0d8", "#fff0f2"],
+        "Fury":                 ["#ff9a00", "#ff6a00"],
+        "Demon":                ["#ff1a8c", "#ff4aa8"],
+        "Inferno":              ["#ffc21a", "#ff5a0a"],
+        "Oni Lord":             ["#ff1a4a", "#ff0030"],
+        "Oni King":             ["#ff1aff", "#8a2aff"],
+        "Oni of Darkness":      ["#3a3a46", "#1a1a24"],
+        "Oni of Doom":          ["#00ffb0", "#00d890"],
+
         // ---- Event: Football ----
         "Scuff":         ["#debdd4"],
         "Fade":          ["#cd752d"],

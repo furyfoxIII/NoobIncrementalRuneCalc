@@ -2518,6 +2518,78 @@ RS.RuneDatabase = [
                         type: "Basic"
                     }
                 ]
+            },
+
+            {
+                name: "Oni",
+
+                cost: {
+                    currency: "SpiritOrbs",
+                    amount: "500Qn"
+                },
+
+                drops: [
+                    {
+                        name: "Horn",
+                        baseChance: "1.01",
+                        type: "Basic",
+                        cap: "1.01"
+                    },
+
+                    {
+                        name: "Club",
+                        baseChance: "2OcVt",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Mask",
+                        baseChance: "10TTg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Fury",
+                        baseChance: "50OcTg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Demon",
+                        baseChance: "250Tqg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Inferno",
+                        baseChance: "1.25Noqg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Oni Lord",
+                        baseChance: "6QdQg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Oni King",
+                        baseChance: "30NoQg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Oni of Darkness",
+                        baseChance: "10Dsg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Oni of Doom",
+                        baseChance: "50Dsg",
+                        type: "Basic"
+                    }
+                ]
             }
         ]
     },
