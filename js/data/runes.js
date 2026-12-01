@@ -2372,6 +2372,12 @@ RS.RuneDatabase = [
                         name: "Divine Petals",
                         baseChance: "25sg",
                         type: "Basic"
+                    },
+
+                    {
+                        name: "Untouchable Sakura",
+                        baseChance: "10OcTg",
+                        type: "Noobinial"
                     }
                 ]
             },
@@ -2444,6 +2450,12 @@ RS.RuneDatabase = [
                         name: "The True Path",
                         baseChance: "250sg",
                         type: "Basic"
+                    },
+
+                    {
+                        name: "Divine Gates",
+                        baseChance: "75OcTg",
+                        type: "Noobinial"
                     }
                 ]
             },
@@ -2508,14 +2520,20 @@ RS.RuneDatabase = [
 
                     {
                         name: "Fight Strategy",
-                        baseChance: "300Usg",
+                        baseChance: "125Usg",
                         type: "Basic"
                     },
 
                     {
                         name: "Eternal Style",
-                        baseChance: "2.5Dsg",
+                        baseChance: "1Dsg",
                         type: "Basic"
+                    },
+
+                    {
+                        name: "Ultimate Weapons",
+                        baseChance: "625OcTg",
+                        type: "Noobinial"
                     }
                 ]
             },
@@ -2588,6 +2606,12 @@ RS.RuneDatabase = [
                         name: "Oni of Doom",
                         baseChance: "50Dsg",
                         type: "Basic"
+                    },
+
+                    {
+                        name: "Oni Supreme",
+                        baseChance: "5NoTg",
+                        type: "Noobinial"
                     }
                 ]
             }

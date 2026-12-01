@@ -384,6 +384,7 @@
         "Eternal Sakura":   ["#ffd49a", "#ff9a5c"],
         "Cherry Blossom":   ["#ff3cdc", "#ff9ad6"],
         "Divine Petals":    ["#ffe6f6", "#ffa6e0"],
+        "Untouchable Sakura":   ["#ff9ad6", "#ffd49a", "#ff6ac8"],
 
         // ---- Realm 7: Torii ----
         "Gate":                 ["#ff5a3c", "#ff2a1a"],
@@ -396,6 +397,7 @@
         "Torii Lord":           ["#ff8a0a", "#ffd21a", "#ff5a0a"],
         "Destiny":              ["#ff7aa8", "#ffb4d0"],
         "The True Path":        ["#12b8d8", "#2a9af0"],
+        "Divine Gates":         ["#ffd0a0", "#ff9a5c", "#ffb04a"],
 
         // ---- Realm 7: Bushido ----
         "Honor":                ["#e8e0ff"],
@@ -408,6 +410,7 @@
         "Way of the Warrior":   ["#fff0d8", "#ffc890"],
         "Fight Strategy":       ["#ff1a1a", "#d00000"],
         "Eternal Style":        ["#e040ff", "#ff5af0"],
+        "Ultimate Weapons":     ["#ff9a5c", "#ff6ab4", "#ffc890"],
 
         // ---- Realm 7: Oni ----
         "Horn":                 ["#ff7a7a", "#ff9a9a"],
@@ -420,6 +423,7 @@
         "Oni King":             ["#ff1aff", "#8a2aff"],
         "Oni of Darkness":      ["#3a3a46", "#1a1a24"],
         "Oni of Doom":          ["#00ffb0", "#00d890"],
+        "Oni Supreme":          ["#00ffb0", "#12d8a0", "#00c890"],
 
         // ---- Event: Football ----
         "Scuff":         ["#debdd4"],
