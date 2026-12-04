@@ -482,7 +482,8 @@ RS.RuneDatabase = [
                     {
                         name: "Connor Hacked It",
                         baseChance: "75SxVt",
-                        type: "Basic"
+                        type: "Basic",
+                        cap: "194m"
                     },
                     
                     {
@@ -895,7 +896,8 @@ RS.RuneDatabase = [
                     {
                         name: "Earth Shard",
                         baseChance: "400QnVt",
-                        type: "Basic"
+                        type: "Basic",
+                        cap: "115m"
                     },
 
                     {
@@ -1782,7 +1784,8 @@ RS.RuneDatabase = [
                     {
                         name: "Natural Disaster",
                         baseChance: "10SxVt",
-                        type: "Basic"
+                        type: "Basic",
+                        cap: "158m"
                     },
 
                     {
