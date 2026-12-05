@@ -954,6 +954,72 @@ RS.RuneDatabase = [
                         type: "Noobinial"
                     },
                 ]
+            },
+
+            {
+                name: "Winter",
+
+                cost: {
+                    currency: "Ice",
+                    amount: "1.0e145"
+                },
+
+                drops: [
+                    {
+                        name: "Icey",
+                        baseChance: "1.01",
+                        type: "Basic",
+                        cap: "1.01"
+                    },
+
+                    {
+                        name: "Snowflake",
+                        baseChance: "10OcVt",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Cold",
+                        baseChance: "10DTg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Freezing",
+                        baseChance: "100SxTg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Frozen",
+                        baseChance: "1Uqg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "The North",
+                        baseChance: "10Qnqg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Snowman",
+                        baseChance: "100Noqg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Ice Age",
+                        baseChance: "1QdQg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Frozen Water",
+                        baseChance: "100OcQg",
+                        type: "Basic"
+                    }
+                ]
             }
         ]
     },

@@ -166,6 +166,17 @@
         "Elemental Shard":  ["#ff0002", "#ff0002", "#7beae6", "#00b329"],
         "Dragon Shard":     ["#ff5800", "#fdb400", "#ff5800", "#fdb400", "#ff5800", "#fdb400"],
 
+        // ---- Realm 2: Winter ----
+        "Icey":           ["#c0b0d8", "#b0a8d8", "#98a0d0", "#7898c8"],
+        "Snowflake":      ["#98e0f8", "#68e0f8", "#50e0f8"],
+        "Cold":           ["#00c8f8", "#00e0f8", "#00e8f8"],
+        "Freezing":       ["#0078f8", "#0090f8", "#0068f8"],
+        "Frozen":         ["#2870f8", "#80a8f8", "#b0c8f8"],
+        "The North":      ["#f0a8f8", "#d8c8f8", "#d0d0f8"],
+        "Snowman":        ["#a8d0f8", "#b0c0f8", "#b0b8f8"],
+        "Ice Age":        ["#00a0e8", "#00e8f8", "#00d0f8"],
+        "Frozen Water":   ["#98d8f8", "#10c0f8", "#00b8f8", "#60c8f8"],
+
         // ---- Realm 3: Dunes ----
         "Marrow":            ["#bf73c9"],
         "Femur":             ["#b54f4f"],
