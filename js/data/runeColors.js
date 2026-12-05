@@ -225,6 +225,7 @@
         "Colossal Noob":             ["#ffc000"],
         "Biggest Noob of all time":  ["#ffff00", "#00faff", "#00ff00"],
         "The Ultimate Noob":         ["#6b5a2e", "#00409f"],
+        "The Worst":                 ["#a8a000", "#e8d038", "#70a0d8", "#f0d820", "#d0c800"],
 
         // ---- Realm 4: Starlight ----
         "Moonlight":            ["#7f64cf", "#9c7fe6"],
@@ -328,6 +329,7 @@
         "One of the Best": ["#ff0000"],
         "The Best":        ["#d0f000"],
         "Infinite Skill":  ["#d0f0a0", "#a8ff30"],
+        "The Absolute Best": ["#609028", "#386018", "#284810", "#507820", "#50c848"],
 
         // ---- Realm 6: Ares ----
         "Warrior":              ["#fdb412", "#ffcd6e"],

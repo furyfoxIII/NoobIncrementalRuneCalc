@@ -1344,6 +1344,12 @@ RS.RuneDatabase = [
                         name: "The Ultimate Noob",
                         baseChance: "1QdTg",
                         type: "Noobinial"
+                    },
+
+                    {
+                        name: "The Worst",
+                        baseChance: "150OcTg",
+                        type: "Noobinial"
                     }
                 ]
             }
@@ -2025,6 +2031,13 @@ RS.RuneDatabase = [
                     {
                         name: "Infinite Skill",
                         baseChance: "690SxQg",
+                        type: "Basic",
+                        cap: ""
+                    },
+                    
+                    {
+                        name: "The Absolute Best",
+                        baseChance: "200Tsg",
                         type: "Basic",
                         cap: ""
                     }
