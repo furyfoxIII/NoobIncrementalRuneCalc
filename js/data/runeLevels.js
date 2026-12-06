@@ -510,25 +510,25 @@
 
         {
             name: "Potential",
-            knownLevels: "",
+            knownLevels: "L10 = 11.6SxDe",
             maxLevel: 111
         },
 
         {
             name: "Limitless",
-            knownLevels: "",
+            knownLevels: "L5 = 86.6Sp",
             maxLevel: 500
         },
 
         {
             name: "Incomparable",
-            knownLevels: "",
+            knownLevels: "L3 = 510Qd",
             maxLevel: 550
         },
 
         {
             name: "Unfathomable",
-            knownLevels: "",
+            knownLevels: "L1 = 22m",
             maxLevel: 850
         },
 
@@ -546,13 +546,13 @@
 
         {
             name: "Untouchable",
-            knownLevels: "",
+            knownLevels: "L8 = 653B",
             maxLevel: 5000
         },
 
         {
             name: "Unstoppable",
-            knownLevels: "",
+            knownLevels: "L1 = 545",
             maxLevel: 10000
         },
 
@@ -564,19 +564,19 @@
 
         {
             name: "Unconquerable",
-            knownLevels: "",
+            knownLevels: "L450 = 553m, L6410 = 1.89T",
             maxLevel: 35000
         },
 
         {
             name: "Unforgettable",
-            knownLevels: "",
+            knownLevels: "L7 = 11, L9 = 13, L3134 = 1.76k",
             maxLevel: 100000
         },
 
         {
             name: "Otherworldly",
-            knownLevels: "",
+            knownLevels: "L946 = 13",
             maxLevel: 15000
         },
 
@@ -1080,49 +1080,49 @@
 
         {
             name: "Mini Noob",
-            knownLevels: "L18565 = 86.7NoVt",
+            knownLevels: "L183 = 24.3QnDe, L18565 = 86.7NoVt",
             maxLevel: 30000
         },
 
         {
             name: "Noob",
-            knownLevels: "L14142 = 5.46SpVt",
+            knownLevels: "L121 = 16.5TDe, L14142 = 5.46SpVt",
             maxLevel: 25000
         },
 
         {
             name: "Big Noob",
-            knownLevels: "L10781 = 461Vt",
+            knownLevels: "L29 = 5.24Sp, L10781 = 461Vt",
             maxLevel: 22500
         },
 
         {
             name: "Huge Noob",
-            knownLevels: "L10918 = 7.13TDe",
+            knownLevels: "L1 = 2.61k, L10918 = 7.13TDe",
             maxLevel: 20000
         },
 
         {
             name: "Giant Noob",
-            knownLevels: "L4750 = 35.69Qd",
+            knownLevels: "L3172 = 6.29Qd, L4750 = 35.69Qd, L6991 = 189Qd",
             maxLevel: 17500
         },
 
         {
             name: "Colossal Noob",
-            knownLevels: "L334 = 41",
+            knownLevels: "L10 = 6, L47 = 13, L75 = 17, L199 = 31, L235 = 31, L334 = 41, L898 = 70",
             maxLevel: 12500
         },
 
         {
             name: "Biggest Noob of all time",
-            knownLevels: "L94 = 19",
+            knownLevels: "L2 = 3, L14 = 7, L23 = 8, L57 = 14, L75 = 16, L94 = 19, L149 = 24, L287 = 35",
             maxLevel: 5000
         },
 
         {
             name: "The Ultimate Noob",
-            knownLevels: "L344 = 2.8k, L2423 = 30.4k",
+            knownLevels: "L5 = 18, L101 = 630, L344 = 2.8k, L2423 = 30.4k",
             maxLevel: 10000
         },
 
@@ -1323,19 +1323,19 @@
 
         {
             name: "Absolute Divinity",
-            knownLevels: "L3 = 91, L36 = 37.2k, L57 = 120k",
+            knownLevels: "L3 = 91, L31 = 25.5k, L36 = 37.2k, L57 = 120k",
             maxLevel: 100
         },
 
         {
             name: "Light Genesis",
-            knownLevels: "L4 = 112, L21 = 4.29k, L26 = 6.98k, L43 = 22.2k",
+            knownLevels: "L4 = 112, L21 = 4.29k, L22 = 4.76k, L26 = 6.98k, L43 = 22.2k",
             maxLevel: 100
         },
 
         {
             name: "Ultimate Light",
-            knownLevels: "L3 = 46",
+            knownLevels: "L2 = 22, L3 = 46",
             maxLevel: 250
         },
 
@@ -1380,19 +1380,19 @@
 
         {
             name: "Demonic Evil",
-            knownLevels: "",
+            knownLevels: "L14 = 287B",
             maxLevel: 250
         },
 
         {
             name: "Absolute Darkness",
-            knownLevels: "L67 = 7.13k",
+            knownLevels: "L7 = 121, L67 = 7.13k",
             maxLevel: 100
         },
 
         {
             name: "Dark Genesis",
-            knownLevels: "L10 = 148, L11 = 173, L28 = 811",
+            knownLevels: "L1 = 6, L10 = 148, L11 = 173, L28 = 811",
             maxLevel: 75
         },
 
@@ -1473,7 +1473,7 @@
 
         {
             name: "Infinite Flood",
-            knownLevels: "",
+            knownLevels: "L29 = 29, L100 = 79",
             maxLevel: 450
         },
 
@@ -1542,13 +1542,13 @@
 
         {
             name: "Poseidon",
-            knownLevels: "",
+            knownLevels: "L385 = 4",
             maxLevel: 500
         },
 
         {
             name: "Lord of Atlantis",
-            knownLevels: "",
+            knownLevels: "L13 = 4, L229 = 15",
             maxLevel: 375
         },
 
@@ -1611,19 +1611,19 @@
 
         {
             name: "Whirlpool",
-            knownLevels: "",
+            knownLevels: "L163 = 192",
             maxLevel: 200
         },
 
         {
             name: "Prismatic Water",
-            knownLevels: "",
+            knownLevels: "L64 = 37",
             maxLevel: 175
         },
 
         {
             name: "Prismatic Ocean",
-            knownLevels: "",
+            knownLevels: "L33 = 14",
             maxLevel: 150
         },
 
@@ -1632,43 +1632,43 @@
 
         {
             name: "Pro",
-            knownLevels: "L78355 = 3.21NoVt",
+            knownLevels: "L3 = 377B, L26425 = 7.96SxVt, L78355 = 3.21NoVt",
             maxLevel: 165000
         },
 
         {
             name: "Very Pro",
-            knownLevels: "L67620 = 1.77SpVt",
+            knownLevels: "L21610 = 5.46QdVt, L67620 = 1.77SpVt",
             maxLevel: 150000
         },
 
         {
             name: "Insanely Pro",
-            knownLevels: "L20329 = 24.6OcDe",
+            knownLevels: "L4880 = 144QnDe, L14824 = 371SpDe, L20329 = 24.6OcDe",
             maxLevel: 150000
         },
 
         {
             name: "Dedicated Pro",
-            knownLevels: "L19024 = 7.44De",
+            knownLevels: "L407 = 1.06Sx, L2525 = 1.33Oc, L5396 = 457Oc, L19024 = 7.44De",
             maxLevel: 125000
         },
 
         {
             name: "Awakened Pro",
-            knownLevels: "L317 = 147k",
+            knownLevels: "L1 = 7, L10 = 241, L317 = 147k, L335 = 163k, L1150 = 1.66m, L15171 = 213m",
             maxLevel: 100000
         },
 
         {
             name: "One of the Best",
-            knownLevels: "L1 = 2",
+            knownLevels: "L1 = 2, L2 = 2, L5 = 3, L12 = 5, L40 = 8, L5742 = 70",
             maxLevel: 200000
         },
 
         {
             name: "The Best",
-            knownLevels: "L1 = 2",
+            knownLevels: "L1 = 2, L5 = 3, L792 = 25",
             maxLevel: 25000
         },
 
@@ -1719,25 +1719,25 @@
 
         {
             name: "Carnage",
-            knownLevels: "",
+            knownLevels: "L16 = 1.98m",
             maxLevel: 25000
         },
 
         {
             name: "Dominion",
-            knownLevels: "",
+            knownLevels: "L6 = 48.4k",
             maxLevel: 25000
         },
 
         {
             name: "Conquest",
-            knownLevels: "",
+            knownLevels: "L4 = 865",
             maxLevel: 1000
         },
 
         {
             name: "War Eternal",
-            knownLevels: "",
+            knownLevels: "L2 = 10",
             maxLevel: 25000
         },
 
