@@ -1674,7 +1674,7 @@
 
         {
             name: "Infinite Skill",
-            knownLevels: "L52 = 34.4k, L152 = 414k, L412027 = 42.1T, L5749421 = 19.7Qd, L11923047 = 108Qd, L16019866 = 216Qd, L51751500 = 3.33Qn",
+            knownLevels: "L52 = 34.4k, L152 = 414k, L9705 = 6.7b, L412027 = 42.1T, L5749421 = 19.7Qd, L11923047 = 108Qd, L16019866 = 216Qd, L51751500 = 3.33Qn",
             maxLevel: null
         },
 
@@ -2043,7 +2043,7 @@
 
         {
             name: "Untouchable Sakura",
-            knownLevels: "L20 = 596, L30 = 1.21k, L47 = 2.66k",
+            knownLevels: "L20 = 596, L30 = 1.21k, L47 = 2.66k, L73 = 5.77k",
             maxLevel: null
         },
 
