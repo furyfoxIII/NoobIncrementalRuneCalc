@@ -483,25 +483,25 @@
 
         {
             name: "Brute Force",
-            knownLevels: "L21 = 1.54k, L80 = 22.4k",
+            knownLevels: "L21 = 1.54k, L80 = 22.4k, L624 = 1.44m",
             maxLevel: 1500
         },
 
         {
             name: "DDOS Attack",
-            knownLevels: "L15 = 601, L57 = 7.66k",
+            knownLevels: "L15 = 601, L57 = 7.66k, L473 = 459k",
             maxLevel: 1500
         },
 
         {
             name: "SQL Injection",
-            knownLevels: "L9 = 187, L16 = 521, L37 = 2.39k",
+            knownLevels: "L9 = 187, L16 = 521, L37 = 2.39k, L323 = 131k",
             maxLevel: 1500
         },
 
         {
             name: "Unstoppable Hacker",
-            knownLevels: "L1 = 7, L2 = 15, L5 = 62, L7 = 109, L10 = 203, L22 = 806, L62 = 5.16k, L525 = 247k, L1273 = 1.23m, L1367 = 1.4m",
+            knownLevels: "L1 = 7, L2 = 15, L5 = 62, L7 = 109, L10 = 203, L22 = 806, L62 = 5.16k, L198 = 42.1k, L525 = 247k, L1273 = 1.23m, L1367 = 1.4m",
             maxLevel: 1500
         },
 
@@ -1128,7 +1128,7 @@
 
         {
             name: "The Worst",
-            knownLevels: "L1 = 58, L2 = 2.84k, L4 = 9.44k, L5 = 24.9k",
+            knownLevels: "L1 = 58, L2 = 2.84k, L4 = 9.44k, L5 = 24.9k, L6 = 55.8k, L7 = 112k",
             maxLevel: null
         },
 
@@ -1674,13 +1674,13 @@
 
         {
             name: "Infinite Skill",
-            knownLevels: "L52 = 34.4k, L152 = 414k, L9705 = 6.7b, L412027 = 42.1T, L5749421 = 19.7Qd, L11923047 = 108Qd, L16019866 = 216Qd, L51751500 = 3.33Qn, L103252713 = 16.7Qn",
+            knownLevels: "L52 = 34.4k, L152 = 414k, L9705 = 6.7b, L56454 = 408b, L412027 = 42.1T, L5749421 = 19.7Qd, L11923047 = 108Qd, L16019866 = 216Qd, L51751500 = 3.33Qn, L103252713 = 16.7Qn",
             maxLevel: null
         },
 
         {
             name: "The Absolute Best",
-            knownLevels: "L1 = 101, L3 = 8.81k, L5 = 108k, L6 = 276k, L8 = 1.25m",
+            knownLevels: "L1 = 101, L3 = 8.81k, L5 = 108k, L6 = 276k, L8 = 1.25m, L11 = 6.89m",
             maxLevel: null
         },
 
@@ -1956,19 +1956,19 @@
 
         {
             name: "Powerful Chakra",
-            knownLevels: "L21 = 1.32k, L85 = 20.39k",
+            knownLevels: "L21 = 1.32k, L28 = 2.31k, L85 = 20.39k",
             maxLevel: 130
         },
 
         {
             name: "Powerful Aura",
-            knownLevels: "L12 = 311, L54 = 4.79k",
+            knownLevels: "L12 = 311, L16 = 521, L54 = 4.79k",
             maxLevel: 115
         },
 
         {
             name: "Powerful Duelist",
-            knownLevels: "L6 = 85, L29 = 1.32k",
+            knownLevels: "L6 = 85, L8 = 138, L29 = 1.32k",
             maxLevel: 100
         },
 
@@ -2043,7 +2043,7 @@
 
         {
             name: "Untouchable Sakura",
-            knownLevels: "L20 = 596, L30 = 1.21k, L47 = 2.66k, L73 = 5.77k, L214 = 38.79k",
+            knownLevels: "L10 = 182, L20 = 596, L30 = 1.21k, L47 = 2.66k, L73 = 5.77k, L214 = 38.79k",
             maxLevel: null
         },
 
@@ -2112,7 +2112,7 @@
 
         {
             name: "Divine Gates",
-            knownLevels: "L33 = 1.75k",
+            knownLevels: "L3 = 28, L4 = 45, L5 = 64, L12 = 289, L33 = 1.75k, L83 = 9.32k",
             maxLevel: null
         },
 
@@ -2181,7 +2181,7 @@
 
         {
             name: "Ultimate Weapons",
-            knownLevels: "L6 = 99, L15 = 507, L25 = 1.29k",
+            knownLevels: "L3 = 31, L5 = 72, L6 = 99, L15 = 507, L25 = 1.29k",
             maxLevel: null
         },
 
@@ -2250,7 +2250,7 @@
 
         {
             name: "Oni Supreme",
-            knownLevels: "L3 = 33, L11 = 338, L12 = 396, L16 = 679, L17 = 762",
+            knownLevels: "L1 = 7, L3 = 33, L11 = 338, L12 = 396, L16 = 679, L17 = 762",
             maxLevel: null
         },
 
