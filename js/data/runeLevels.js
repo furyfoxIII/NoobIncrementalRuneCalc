@@ -822,49 +822,49 @@
 
         {
             name: "Snowflake",
-            knownLevels: "L15 = 20.9t",
-            maxLevel: null
+            knownLevels: "L15 = 20.9T, L39 = 315Qd, L45 = 1.35Qn, L107 = 9.44Sx",
+            maxLevel: 150
         },
 
         {
             name: "Cold",
-            knownLevels: "L1 = 2.88k",
-            maxLevel: null
+            knownLevels: "L1 = 2.88k, L2 = 302k, L3 = 8.02m, L7 = 18.79B, L25 = 6.67Qd, L31 = 61.1Qd, L85 = 2.16Sx",
+            maxLevel: 155
         },
 
         {
             name: "Freezing",
-            knownLevels: "",
-            maxLevel: null
+            knownLevels: "L1 = 3.32k, L2 = 377k, L6 = 6.4B, L15 = 64.2T, L48 = 12.6Qn, L88 = 7.81Sx, L131 = 539Sx",
+            maxLevel: 160
         },
 
         {
             name: "Frozen",
-            knownLevels: "",
-            maxLevel: null
+            knownLevels: "L1 = 3.83k, L3 = 14.2m, L6 = 9.66B, L9 = 574B, L20 = 2.43Qd, L81 = 8.26Sx, L139 = 2.9Sp",
+            maxLevel: 165
         },
 
         {
             name: "The North",
-            knownLevels: "",
-            maxLevel: null
+            knownLevels: "L1 = 4.46k, L3 = 19.2m, L6 = 14.8B, L10 = 2.88T, L20 = 4.75Qd, L85 = 37.1Sx, L132 = 4.84Sp",
+            maxLevel: 170
         },
 
         {
             name: "Snowman",
-            knownLevels: "",
-            maxLevel: null
+            knownLevels: "L1 = 5.2k, L3 = 26.29m, L6 = 23.1B, L10 = 4.97T, L21 = 16.29Qd, L72 = 15.8Sx, L170 = 258Sp",
+            maxLevel: 175
         },
 
         {
             name: "Ice Age",
-            knownLevels: "",
-            maxLevel: null
+            knownLevels: "L1 = 6.12k, L3 = 36.4m, L6 = 36.5B, L14 = 361T, L45 = 199Qn, L128 = 33Sp",
+            maxLevel: 180
         },
 
         {
             name: "Frozen Water",
-            knownLevels: "",
+            knownLevels: "L1 = 545, L7 = 114m, L30 = 9.31T, L68 = 6.47Qd, L104 = 197Qd, L184 = 19.6Qn",
             maxLevel: null
         },
 
