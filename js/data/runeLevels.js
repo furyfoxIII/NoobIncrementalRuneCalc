@@ -1128,7 +1128,7 @@
 
         {
             name: "The Worst",
-            knownLevels: "L1 = 58, L2 = 2.84k, L4 = 9.44k, L5 = 24.9k, L6 = 55.8k, L7 = 112k, L10 = 573k",
+            knownLevels: "L1 = 58, L2 = 582, L4 = 9.44k, L5 = 24.9k, L6 = 55.8k, L7 = 112k, L10 = 573k",
             maxLevel: null
         },
 
