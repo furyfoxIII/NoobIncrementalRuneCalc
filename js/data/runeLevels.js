@@ -273,13 +273,13 @@
 
         {
             name: "Luscent",
-            knownLevels: "",
+            knownLevels: "L492 = 28.2T",
             maxLevel: 5000
         },
 
         {
             name: "Chroma",
-            knownLevels: "",
+            knownLevels: "L1207 = 6.2T",
             maxLevel: 4500
         },
 
@@ -291,7 +291,7 @@
 
         {
             name: "Refraction",
-            knownLevels: "",
+            knownLevels: "L3272 = 72.8b",
             maxLevel: 3500
         },
 
@@ -408,19 +408,19 @@
 
         {
             name: "Connor Hacked It",
-            knownLevels: "",
+            knownLevels: "L2206218 = 3.21T, L2949545 = 5.56T, L20263275 = 215.94T",
             maxLevel: 5000000000
         },
 
         {
             name: "Anti-Cheat",
-            knownLevels: "",
+            knownLevels: "L9 = 1.4m, L31 = 951m, L147 = 4.3T",
             maxLevel: 200
         },
 
         {
             name: "Unstoppable Virus",
-            knownLevels: "",
+            knownLevels: "L14 = 50",
             maxLevel: 40
         },
 
@@ -483,25 +483,25 @@
 
         {
             name: "Brute Force",
-            knownLevels: "L21 = 1.54k",
+            knownLevels: "L21 = 1.54k, L80 = 22.4k",
             maxLevel: 1500
         },
 
         {
             name: "DDOS Attack",
-            knownLevels: "L15 = 601",
+            knownLevels: "L15 = 601, L57 = 7.66k",
             maxLevel: 1500
         },
 
         {
             name: "SQL Injection",
-            knownLevels: "L9 = 187, L16 = 521",
+            knownLevels: "L9 = 187, L16 = 521, L37 = 2.39k",
             maxLevel: 1500
         },
 
         {
             name: "Unstoppable Hacker",
-            knownLevels: "L1 = 7, L2 = 15, L5 = 62, L7 = 109, L10 = 203, L62 = 5.16k, L525 = 247k, L1273 = 1.23m, L1367 = 1.4m",
+            knownLevels: "L1 = 7, L2 = 15, L5 = 62, L7 = 109, L10 = 203, L22 = 806, L62 = 5.16k, L525 = 247k, L1273 = 1.23m, L1367 = 1.4m",
             maxLevel: 1500
         },
 
@@ -807,7 +807,7 @@
 
         {
             name: "Dragon Shard",
-            knownLevels: "",
+            knownLevels: "L22 = 45.6k, L42 = 307k",
             maxLevel: 50
         },
 
@@ -933,7 +933,7 @@
 
         {
             name: "Ancient Fragment",
-            knownLevels: "",
+            knownLevels: "L28 = 8.27k",
             maxLevel: 65
         },
 
@@ -1002,13 +1002,13 @@
 
         {
             name: "Horus",
-            knownLevels: "",
+            knownLevels: "L45 = 274k",
             maxLevel: 80
         },
 
         {
             name: "Secrets of Egypt",
-            knownLevels: "",
+            knownLevels: "L18 = 9.88k, L48 = 134k",
             maxLevel: 60
         },
 
@@ -1041,7 +1041,7 @@
 
         {
             name: "Pyrestone",
-            knownLevels: "",
+            knownLevels: "L8261 = 53.8m",
             maxLevel: 10000
         },
 
@@ -1053,25 +1053,25 @@
 
         {
             name: "Starforge",
-            knownLevels: "",
+            knownLevels: "L288 = 106k",
             maxLevel: 2000
         },
 
         {
             name: "Celestia",
-            knownLevels: "",
+            knownLevels: "L45 = 8.55k",
             maxLevel: 750
         },
 
         {
             name: "Eternis",
-            knownLevels: "",
+            knownLevels: "L15 = 64",
             maxLevel: 45
         },
 
         {
             name: "Omnira",
-            knownLevels: "",
+            knownLevels: "L5 = 11, L27 = 55",
             maxLevel: 35
         },
 
@@ -1080,43 +1080,43 @@
 
         {
             name: "Mini Noob",
-            knownLevels: "",
+            knownLevels: "L18565 = 86.7NoVt",
             maxLevel: 30000
         },
 
         {
             name: "Noob",
-            knownLevels: "",
+            knownLevels: "L14142 = 5.46SpVt",
             maxLevel: 25000
         },
 
         {
             name: "Big Noob",
-            knownLevels: "",
+            knownLevels: "L10781 = 461Vt",
             maxLevel: 22500
         },
 
         {
             name: "Huge Noob",
-            knownLevels: "",
+            knownLevels: "L10918 = 7.13TDe",
             maxLevel: 20000
         },
 
         {
             name: "Giant Noob",
-            knownLevels: "",
+            knownLevels: "L4750 = 35.69Qd",
             maxLevel: 17500
         },
 
         {
             name: "Colossal Noob",
-            knownLevels: "",
+            knownLevels: "L334 = 41",
             maxLevel: 12500
         },
 
         {
             name: "Biggest Noob of all time",
-            knownLevels: "",
+            knownLevels: "L94 = 19",
             maxLevel: 5000
         },
 
@@ -1137,19 +1137,19 @@
 
         {
             name: "Moonlight",
-            knownLevels: "",
+            knownLevels: "L4 = 3.39Qd",
             maxLevel: 650
         },
 
         {
             name: "Sunlight",
-            knownLevels: "",
+            knownLevels: "L2 = 3.49B",
             maxLevel: 500
         },
 
         {
             name: "Invasion",
-            knownLevels: "",
+            knownLevels: "L1 = 297k",
             maxLevel: 450
         },
 
@@ -1161,13 +1161,13 @@
 
         {
             name: "Universe",
-            knownLevels: "",
+            knownLevels: "L9 = 1.95Qd",
             maxLevel: 375
         },
 
         {
             name: "Gravity",
-            knownLevels: "",
+            knownLevels: "L2 = 8.19m",
             maxLevel: 350
         },
 
@@ -1203,7 +1203,7 @@
 
         {
             name: "Chaotic Destruction",
-            knownLevels: "",
+            knownLevels: "L45 = 1.01k",
             maxLevel: 200
         },
 
@@ -1272,7 +1272,7 @@
 
         {
             name: "Elemental Creation",
-            knownLevels: "",
+            knownLevels: "L30 = 176",
             maxLevel: 100
         },
 
@@ -1311,31 +1311,31 @@
 
         {
             name: "Creation",
-            knownLevels: "",
+            knownLevels: "L12 = 137Qn, L52 = 6.56No",
             maxLevel: 200
         },
 
         {
             name: "Angelic Goodness",
-            knownLevels: "",
+            knownLevels: "L5 = 50.7m",
             maxLevel: 250
         },
 
         {
             name: "Absolute Divinity",
-            knownLevels: "",
+            knownLevels: "L3 = 91, L36 = 37.2k, L57 = 120k",
             maxLevel: 100
         },
 
         {
             name: "Light Genesis",
-            knownLevels: "",
+            knownLevels: "L4 = 112, L21 = 4.29k, L26 = 6.98k, L43 = 22.2k",
             maxLevel: 100
         },
 
         {
             name: "Ultimate Light",
-            knownLevels: "",
+            knownLevels: "L3 = 46",
             maxLevel: 250
         },
 
@@ -1386,19 +1386,19 @@
 
         {
             name: "Absolute Darkness",
-            knownLevels: "",
+            knownLevels: "L67 = 7.13k",
             maxLevel: 100
         },
 
         {
             name: "Dark Genesis",
-            knownLevels: "",
+            knownLevels: "L10 = 148, L11 = 173, L28 = 811",
             maxLevel: 75
         },
 
         {
             name: "Ultimate Darkness",
-            knownLevels: "",
+            knownLevels: "L1 = 5",
             maxLevel: 200
         },
 
@@ -1632,43 +1632,43 @@
 
         {
             name: "Pro",
-            knownLevels: "",
+            knownLevels: "L78355 = 3.21NoVt",
             maxLevel: 165000
         },
 
         {
             name: "Very Pro",
-            knownLevels: "",
+            knownLevels: "L67620 = 1.77SpVt",
             maxLevel: 150000
         },
 
         {
             name: "Insanely Pro",
-            knownLevels: "",
+            knownLevels: "L20329 = 24.6OcDe",
             maxLevel: 150000
         },
 
         {
             name: "Dedicated Pro",
-            knownLevels: "",
+            knownLevels: "L19024 = 7.44De",
             maxLevel: 125000
         },
 
         {
             name: "Awakened Pro",
-            knownLevels: "",
+            knownLevels: "L317 = 147k",
             maxLevel: 100000
         },
 
         {
             name: "One of the Best",
-            knownLevels: "",
+            knownLevels: "L1 = 2",
             maxLevel: 200000
         },
 
         {
             name: "The Best",
-            knownLevels: "",
+            knownLevels: "L1 = 2",
             maxLevel: 25000
         },
 
@@ -2043,7 +2043,7 @@
 
         {
             name: "Untouchable Sakura",
-            knownLevels: "L20 = 596, L30 = 1.21k",
+            knownLevels: "L20 = 596, L30 = 1.21k, L47 = 2.66k",
             maxLevel: null
         },
 
@@ -2250,7 +2250,7 @@
 
         {
             name: "Oni Supreme",
-            knownLevels: "L3 = 33, L11 = 338",
+            knownLevels: "L3 = 33, L11 = 338, L12 = 396",
             maxLevel: null
         },
 
