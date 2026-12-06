@@ -1128,7 +1128,7 @@
 
         {
             name: "The Worst",
-            knownLevels: "L1 = 58, L2 = 2.84k, L4 = 9.44k, L5 = 24.9k, L6 = 55.8k, L7 = 112k",
+            knownLevels: "L1 = 58, L2 = 2.84k, L4 = 9.44k, L5 = 24.9k, L6 = 55.8k, L7 = 112k, L10 = 573k",
             maxLevel: null
         },
 
@@ -1680,7 +1680,7 @@
 
         {
             name: "The Absolute Best",
-            knownLevels: "L1 = 101, L3 = 8.81k, L5 = 108k, L6 = 276k, L8 = 1.25m, L11 = 6.89m",
+            knownLevels: "L1 = 101, L3 = 8.81k, L5 = 108k, L6 = 276k, L8 = 1.25m, L11 = 6.89m, L14 = 25.5m",
             maxLevel: null
         },
 
@@ -2112,7 +2112,7 @@
 
         {
             name: "Divine Gates",
-            knownLevels: "L3 = 28, L4 = 45, L5 = 64, L12 = 289, L33 = 1.75k, L83 = 9.32k",
+            knownLevels: "L2 = 15, L3 = 28, L4 = 45, L5 = 64, L12 = 289, L33 = 1.75k, L83 = 9.32k",
             maxLevel: null
         },
 
