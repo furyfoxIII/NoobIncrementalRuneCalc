@@ -25,7 +25,9 @@
 
         "prism.perCycle", "prism.cycleSeconds", "prism.minionMaster",
         "prism.bulk", "prism.costPerCapsule", "prism.stockpile",
-        "prism.overTimeMode", "prism.timeframeText", "prism.targetAmount"
+        "prism.overTimeMode", "prism.timeframeText", "prism.targetAmount",
+
+        "leveling.rune", "leveling.from", "leveling.to", "leveling.progress"
     ];
     var STORAGE_PREFIX = "runeSimulator.";
 
@@ -110,7 +112,14 @@
         // "reverse" = enter a Prism amount, see how long it takes to earn.
         "prism.overTimeMode": "forward",
         "prism.timeframeText": "1h",
-        "prism.targetAmount": "0"
+        "prism.targetAmount": "0",
+
+        // Leveling tab: which rune, from/to level, and copies already
+        // collected toward the next level.
+        "leveling.rune": "",
+        "leveling.from": "1",
+        "leveling.to": "10",
+        "leveling.progress": "0"
     };
 
     // Event defaults (one track per event rune).

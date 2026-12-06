@@ -1,0 +1,222 @@
+/*
+ * levelingPanel.js — Leveling tab: "how long to take a rune from level X to
+ * level Y?". The rune cost data is built into the site (js/data/runeLevels.js).
+ *
+ * Copies needed come from RS.Leveling (engine/leveling.js); the time, cost
+ * and luck bracket then come from the same RS.Prediction.predictCopies the
+ * Opening tab uses, so the numbers always agree with it. A rune is timed
+ * with the sidebar's Bulk / Speed / Luck for the selected opening rune.
+ */
+(function () {
+    window.RS = window.RS || {};
+
+    var LevelingPanel = {};
+
+    function byId(id) { return document.getElementById(id); }
+
+    function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    // A rune is only usable (and only listed in the Target Rune dropdown) once
+    // it has at least this many known costs: that is what the equation needs.
+    var MIN_KNOWN_COSTS = 3;
+
+    // Level data for a drop, by name (null = none entered yet, or fewer than
+    // MIN_KNOWN_COSTS costs). maxLevel plays no part in whether a rune is listed.
+    function findEntry(name) {
+        var lower = String(name).toLowerCase();
+        var list = RS.RuneLevels || [];
+        for (var i = 0; i < list.length; i++) {
+            if (list[i].name.toLowerCase() !== lower) continue;
+            var count = Object.keys(RS.Leveling.parseKnownCosts(list[i].knownLevels).points).length;
+            return count >= MIN_KNOWN_COSTS ? list[i] : null;
+        }
+        return null;
+    }
+
+    // Drops of the current opening rune that have level data (the only ones
+    // the Target Rune dropdown lists).
+    function levelDrops() {
+        return RS.AppState.currentOpeningRune().drops.filter(function (d) { return findEntry(d.name); });
+    }
+
+    // The drop picked in the Target Rune dropdown: the saved name if it is
+    // listed, otherwise the first listed drop (undefined when none have data).
+    function currentDrop() {
+        var drops = levelDrops();
+        var saved = String(RS.AppState.get()["leveling.rune"]).toLowerCase();
+        for (var i = 0; i < drops.length; i++) if (drops[i].name.toLowerCase() === saved) return drops[i];
+        return drops[0];
+    }
+
+    // ---- Init -------------------------------------------------------------
+
+    LevelingPanel.init = function () {
+        byId("levelRuneSelector").addEventListener("change", function (e) {
+            RS.AppState.set({ "leveling.rune": e.target.value });
+        });
+        byId("levelFromInput").addEventListener("input", function (e) { RS.AppState.set({ "leveling.from": e.target.value }); });
+        byId("levelToInput").addEventListener("input", function (e) { RS.AppState.set({ "leveling.to": e.target.value }); });
+        byId("levelProgressInput").addEventListener("input", function (e) { RS.AppState.set({ "leveling.progress": e.target.value }); });
+        LevelingPanel.sync();
+    };
+
+    // Refreshes the dropdown and the result. Safe to call on every state change.
+    LevelingPanel.sync = function () {
+        var state = RS.AppState.get();
+        var rune = RS.AppState.currentOpeningRune();
+        var drop = currentDrop();
+
+        // Only drops that have level data are listed.
+        var sel = byId("levelRuneSelector");
+        var optionsHtml = levelDrops().map(function (d) {
+            return '<option value="' + esc(d.name) + '">' + esc(d.name) + '</option>';
+        }).join("");
+        if (!optionsHtml) optionsHtml = '<option value="">No runes with level data here</option>';
+        if (sel.innerHTML !== optionsHtml) sel.innerHTML = optionsHtml;
+        var want = drop ? drop.name : "";
+        if (sel.value !== want) sel.value = want;
+
+        setIfChanged(byId("levelFromInput"), state["leveling.from"]);
+        setIfChanged(byId("levelToInput"), state["leveling.to"]);
+        setIfChanged(byId("levelProgressInput"), state["leveling.progress"]);
+
+        renderResult(rune, drop);
+    };
+
+    function setIfChanged(el, value) { if (el.value !== value) el.value = value; }
+
+    // ---- Calculator -----------------------------------------------------
+
+    function row(label, value, cls) {
+        return '<div class="result-row' + (cls ? " " + cls : "") + '"><span class="label">' + label +
+            '</span><span class="value">' + value + '</span></div>';
+    }
+
+    // 0.034 -> "3.4%", 0.2 -> "20%", 0.004 -> "0.4%"
+    function percentText(frac) {
+        var pct = frac * 100;
+        return (pct >= 10 ? Math.round(pct) : Math.round(pct * 10) / 10) + "%";
+    }
+
+    function readLevel(text) {
+        var s = String(text).trim();
+        if (s === "") return NaN;
+        var n = RS.Numbers.parse(s);
+        return isFinite(n) ? Math.floor(n) : NaN;
+    }
+
+    function renderResult(openingRune, drop) {
+        var state = RS.AppState.get();
+        var box = byId("levelResult");
+        var note = byId("levelStatsNote");
+        var table = byId("levelCostTable");
+        var fromEl = byId("levelFromInput"), toEl = byId("levelToInput");
+        table.innerHTML = "";
+        note.innerHTML = "";
+        fromEl.classList.remove("input-invalid");
+        toEl.classList.remove("input-invalid");
+
+        if (!drop) {
+            box.innerHTML = row("Level data", "None of this opening rune's drops have level data yet", "warn");
+            return;
+        }
+        var entry = findEntry(drop.name);
+
+        var from = readLevel(state["leveling.from"]);
+        var to = readLevel(state["leveling.to"]);
+        var progress = Math.max(0, RS.Numbers.parse(state["leveling.progress"]) || 0);
+        var bad = false;
+        if (isNaN(from) || from < 0) { fromEl.classList.add("input-invalid"); bad = true; }
+        if (isNaN(to) || to < 1) { toEl.classList.add("input-invalid"); bad = true; }
+        if (bad) { box.innerHTML = row("Levels", "Enter a From and a To level", "warn"); return; }
+        if (to <= from) {
+            toEl.classList.add("input-invalid");
+            box.innerHTML = row("Levels", "To Level must be higher than From Level", "warn");
+            return;
+        }
+        var maxLevel = Number(entry.maxLevel);
+        if (isFinite(maxLevel) && maxLevel >= 1 && to > maxLevel) {
+            toEl.classList.add("input-invalid");
+            box.innerHTML = row("Max level", RS.Format.integer(maxLevel) + ": To Level can't be higher", "warn");
+            return;
+        }
+
+        var model = RS.Leveling.buildModel(entry);
+        var res = RS.Leveling.copiesBetween(model, from, to, progress);
+
+        var html = "";
+        html += row("Levels", from + " → " + to + " (" + RS.Format.integer(to - from) + " level-up" + (to - from === 1 ? "" : "s") + ")");
+
+        if (res.missingLevels > 0) {
+            html += row("Costs", res.missingLevels + " level" + (res.missingLevels === 1 ? "" : "s") + " with no cost data. This rune needs an equation or at least 3 known costs in js/data/runeLevels.js.", "warn");
+            box.innerHTML = html;
+            return;
+        }
+
+        if (!isFinite(res.copies) || !isFinite(res.errorCopies)) {
+            html += row("Copies needed", "Too many to calculate (the total goes past about 1e308). Try a lower To Level.", "warn");
+            box.innerHTML = html;
+            return;
+        }
+
+        var copies = new BigNumber(res.copies);
+        html += row("Copies needed <span class=\"hint\">clones included</span>",
+            copies.gt(0) ? RS.Numbers.format(copies, 4) : "0", "");
+
+        var conf = RS.Leveling.confidence(model, res);
+        var CONF = { exact: ["Exact", "highlight"], high: ["High", "highlight"], medium: ["Medium", ""], low: ["Low", "warn"] };
+        var confText = CONF[conf.level][0] + (conf.level === "exact" ? "" : " · ±" + percentText(conf.relError));
+        html += row("Confidence", confText, CONF[conf.level][1]);
+        if (conf.level !== "exact" && copies.gt(0)) {
+            html += row("Copies range", RS.Numbers.format(new BigNumber(Math.round(conf.low)), 3) + " – " +
+                RS.Numbers.format(new BigNumber(Math.round(conf.high)), 3));
+        }
+        if (!copies.gt(0)) {
+            html += row("Time", "Your progress already covers it", "highlight");
+            box.innerHTML = html;
+            return;
+        }
+
+        var luck = RS.AppState.luckNumber();
+        var bulk = RS.AppState.bulkNumber();
+        var speed = RS.AppState.speedNumber();
+        var p = RS.Prediction.predictCopies(drop, copies, {
+            luckValue: luck, bulk: bulk, speedSeconds: speed, openingRune: openingRune
+        });
+
+        html += row("Expected opens", RS.Numbers.formatNamed(p.expectedTotalTrials.ceil()));
+        html += row("Estimated time", RS.Format.duration(p.expectedSeconds), "highlight");
+        box.innerHTML = html;
+
+        renderCostTable(model, from, to);
+    }
+
+    // Collapsible per-level cost list for the chosen range (first and last
+    // six levels when the range is long).
+    function renderCostTable(model, from, to) {
+        var first = Math.max(1, from), last = to - 1;
+        if (last < first) return;
+        var levels = [], i;
+        if (last - first + 1 <= 12) { for (i = first; i <= last; i++) levels.push(i); }
+        else {
+            for (i = first; i < first + 6; i++) levels.push(i);
+            levels.push(null);
+            for (i = last - 5; i <= last; i++) levels.push(i);
+        }
+        var rows = levels.map(function (L) {
+            if (L === null) return '<tr><td colspan="3" class="level-gap">…</td></tr>';
+            var c = RS.Leveling.costAt(model, L);
+            return '<tr><td>' + L + ' → ' + (L + 1) + '</td><td>' +
+                (c.cost === null ? "?" : RS.Numbers.format(c.cost, 4)) + '</td><td>' +
+                (c.estimated ? '<span class="level-est">est.</span>' : '<span class="level-known">known</span>') + '</td></tr>';
+        }).join("");
+        byId("levelCostTable").innerHTML =
+            '<details class="level-costs"><summary>Cost per level</summary>' +
+            '<div class="table-wrap"><table class="drop-table"><thead><tr><th>Level</th><th>Copies</th><th></th></tr></thead><tbody>' +
+            rows + '</tbody></table></div></details>';
+    }
+
+    RS.LevelingPanel = LevelingPanel;
+})();

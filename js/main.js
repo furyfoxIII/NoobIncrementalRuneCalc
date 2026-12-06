@@ -14,6 +14,7 @@
         RS.EconomyPanel.init();
         RS.OpeningInfoPanel.showPlaceholder();
         RS.PrismPanel.init();
+        RS.LevelingPanel.init();
 
         // Re-render everything whenever state changes (realm, rune, bulk,
         // speed, luck, ...). Keeps every panel in sync without manual wiring.
@@ -25,6 +26,7 @@
             RS.DropList.render();
             RS.EconomyPanel.updateLabel();
             RS.PrismPanel.sync();
+            RS.LevelingPanel.sync();
         });
     });
 })();

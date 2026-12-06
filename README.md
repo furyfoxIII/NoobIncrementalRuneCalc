@@ -18,7 +18,7 @@ python3 -m http.server 8000     # then visit http://localhost:8000
 ```
 
 Your settings (Bulk/Speed/Luck for each track, the Prism settings,
-the active tab) are saved in the browser's `localStorage`, so
+the Leveling inputs, the active tab) are saved in the browser's `localStorage`, so
 you don't retype them. If storage is unavailable the app still works; it just
 won't remember anything.
 
@@ -62,6 +62,48 @@ Opening tab:
 
 Economy tab: enter an amount of currency to see how many individual runes
 it buys, how long that takes, and the expected copies of every drop.
+
+### Leveling tab
+
+Works like the Opening tab: choose the Realm and Opening Rune in the sidebar, pick
+a **Target Rune** (any drop of that opening rune), then a **From** and a **To**
+level, and it tells you how many copies that takes and how long (and how much)
+it will take to open them, with the sidebar's Bulk / Speed / Luck. Only drops with at least 3 known costs are listed. **Current Progress** subtracts copies you already have in the bar; From
+Level `0` means "not unlocked yet" and adds the 1 unlock copy. The time, cost and
+P1 / P50 / P99 bracket come from the same prediction as the Opening tab.
+
+How the copies are counted: `cost(L)` is the copies from level L to L+1 (clones
+included); the first copy only unlocks the rune, so reaching level N from
+nothing takes `1 + cost(1) + ... + cost(N-1)`. Known costs are used exactly;
+levels you haven't seen are estimated with `cost(L) = a * L^k + c` (rounded,
+marked *est.* in the "Cost per level" list). Max level per rune is optional data
+(`maxLevel`); when set, a To Level above it is refused, otherwise nothing stops you.
+
+The rune data is in `js/data/runeLevels.js`. Every rune from `runes.js` is already
+listed there (grouped by realm and opening rune), so you only fill in the costs.
+A rune is only listed in the Leveling tab once it has at least 3 costs in `knownLevels` (`maxLevel` doesn't affect that). The equation is worked out automatically.
+
+```js
+{
+    name: "Powerful Champion",
+    knownLevels: "L1 = 6, L2 = 15, L3 = 26, L4 = 40, L6 = 77, L33 = 1.43k",  // 3+ costs needed
+    maxLevel: 85                                                          // number, or null if unknown
+},
+```
+
+A name that doesn't match a drop in `runes.js` shows a warning in the browser console.
+
+**Confidence.** Level Info rates the estimate Exact / High / Medium / Low, with a
+`±%` and a copies range. It is a rule of thumb, not a statistical interval (the
+real costs are unknown): each estimated level is given the fit's worst miss on the
+known costs (at least 2%, or 15% when only 3 costs are known and the fit can't be
+checked), multiplied by `1 + log2(distance past the known levels)` when it
+extrapolates; these errors are summed over the range. Within ±3% is High, within
+±12% Medium, beyond that Low; a range made only of known costs is Exact. More
+known costs, especially at higher levels, raise it.
+
+The equation `cost(L) = a * L^k + c` is fitted to the known costs (least squares;
+this reproduces the published equations) and only fills in levels you haven't seen.
 
 ### Prism section
 
@@ -262,8 +304,8 @@ css/                  theme tokens + styles
 fonts/                bundled web fonts
 lib/bignumber.min.js  small mantissa/exponent big-number class
 js/config.js          constants (pity multiplier, copies per success, defaults, ...)
-js/data/              rune database and name colors
-js/engine/            pure maths: luck, pity, clones, variance, prediction, economy, prism, time, numbers
+js/data/              rune database, name colors, rune level data (runeLevels.js)
+js/engine/            pure maths: luck, pity, clones, variance, prediction, economy, prism, leveling, time, numbers
 js/state/appState.js  single source of truth + localStorage persistence
 js/ui/                one module per panel
 ```

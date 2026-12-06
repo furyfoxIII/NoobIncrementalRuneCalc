@@ -735,3 +735,51 @@ select.input {
     margin-left: 8px;
     white-space: nowrap;
 }
+
+/* ---------- Leveling tab ---------- */
+
+.leveling-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+    gap: 14px;
+    align-items: start;
+}
+
+.level-stats-note {
+    margin-top: 4px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+.level-stats-note:empty { display: none; }
+.level-stats-note b { color: var(--text-bright); font-family: var(--font-mono); font-weight: 600; }
+
+.result-row .label .hint {
+    font-size: 10px;
+    color: var(--text-faint);
+    margin-left: 4px;
+}
+
+.level-note {
+    font-size: 11px;
+    line-height: 1.4;
+    color: var(--text-muted);
+    padding: 0 4px;
+}
+
+.level-costs { margin-top: 12px; }
+.level-costs summary {
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--accent-strong);
+    margin-bottom: 6px;
+}
+.level-gap { text-align: center; color: var(--text-faint); }
+.level-est { color: var(--amber); font-size: 10.5px; }
+.level-known { color: var(--text-faint); font-size: 10.5px; }
+
+@media (max-width: 900px) {
+    .leveling-grid { grid-template-columns: 1fr; }
+}
