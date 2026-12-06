@@ -1,6 +1,8 @@
 /*
- * levelingPanel.js — Leveling tab: "how long to take a rune from level X to
- * level Y?". The rune cost data is built into the site (js/data/runeLevels.js).
+ * levelingPanel.js — Leveling tab. Two modes (like the Prism tab):
+ *   Level -> Time: "how long to take a rune from level X to level Y?"
+ *   Time -> Level: "starting at level X, which level do I reach in this time?"
+ * The rune cost data is built into the site (js/data/runeLevels.js).
  *
  * Copies needed come from RS.Leveling (engine/leveling.js); the time, cost
  * and luck bracket then come from the same RS.Prediction.predictCopies the
@@ -59,6 +61,9 @@
         byId("levelFromInput").addEventListener("input", function (e) { RS.AppState.set({ "leveling.from": e.target.value }); });
         byId("levelToInput").addEventListener("input", function (e) { RS.AppState.set({ "leveling.to": e.target.value }); });
         byId("levelProgressInput").addEventListener("input", function (e) { RS.AppState.set({ "leveling.progress": e.target.value }); });
+        byId("levelTimeframeInput").addEventListener("input", function (e) { RS.AppState.set({ "leveling.timeframe": e.target.value }); });
+        byId("levelModeForwardBtn").addEventListener("click", function () { RS.AppState.set({ "leveling.mode": "forward" }); });
+        byId("levelModeReverseBtn").addEventListener("click", function () { RS.AppState.set({ "leveling.mode": "reverse" }); });
         LevelingPanel.sync();
     };
 
@@ -81,6 +86,16 @@
         setIfChanged(byId("levelFromInput"), state["leveling.from"]);
         setIfChanged(byId("levelToInput"), state["leveling.to"]);
         setIfChanged(byId("levelProgressInput"), state["leveling.progress"]);
+        setIfChanged(byId("levelTimeframeInput"), state["leveling.timeframe"]);
+
+        var reverse = state["leveling.mode"] === "reverse";
+        byId("levelModeForwardBtn").classList.toggle("active", !reverse);
+        byId("levelModeReverseBtn").classList.toggle("active", reverse);
+        byId("levelToField").style.display = reverse ? "none" : "";
+        byId("levelTimeframeField").style.display = reverse ? "" : "none";
+        byId("levelSub").textContent = reverse ?
+            "Choose the Realm and Opening Rune in the sidebar, then the drop, the level you start at and how long you'll spend opening." :
+            "Choose the Realm and Opening Rune in the sidebar, then the drop you want to level and the levels to go between.";
 
         renderResult(rune, drop);
     };
@@ -117,12 +132,15 @@
         note.innerHTML = "";
         fromEl.classList.remove("input-invalid");
         toEl.classList.remove("input-invalid");
+        byId("levelTimeframeInput").classList.remove("input-invalid");
 
         if (!drop) {
             box.innerHTML = row("Level data", "None of this opening rune's drops have level data yet", "warn");
             return;
         }
         var entry = findEntry(drop.name);
+
+        if (state["leveling.mode"] === "reverse") { renderReverse(openingRune, drop, entry); return; }
 
         var from = readLevel(state["leveling.from"]);
         var to = readLevel(state["leveling.to"]);
@@ -147,7 +165,7 @@
         var res = RS.Leveling.copiesBetween(model, from, to, progress);
 
         var html = "";
-        html += row("Levels", from + " → " + to + " (" + RS.Format.integer(to - from) + " level-up" + (to - from === 1 ? "" : "s") + ")");
+        html += row("Levels", from + " → " + to);
 
         if (res.missingLevels > 0) {
             html += row("Costs", res.missingLevels + " level" + (res.missingLevels === 1 ? "" : "s") + " with no cost data. This rune needs an equation or at least 3 known costs in js/data/runeLevels.js.", "warn");
@@ -162,7 +180,7 @@
         }
 
         var copies = new BigNumber(res.copies);
-        html += row("Copies needed <span class=\"hint\">clones included</span>",
+        html += row("Copies needed",
             copies.gt(0) ? RS.Numbers.format(copies, 4) : "0", "");
 
         var conf = RS.Leveling.confidence(model, res);
@@ -191,6 +209,79 @@
         box.innerHTML = html;
 
         renderCostTable(model, from, to);
+    }
+
+    // Time -> Level: how much of the rune's leveling does this timeframe pay
+    // for? Copies come from the same model the Opening tab uses (expected
+    // copies from the opens that fit in the time), then the engine finds the
+    // highest level those copies reach.
+    function renderReverse(openingRune, drop, entry) {
+        var state = RS.AppState.get();
+        var box = byId("levelResult");
+        var fromEl = byId("levelFromInput"), tfEl = byId("levelTimeframeInput");
+
+        var from = readLevel(state["leveling.from"]);
+        var progress = Math.max(0, RS.Numbers.parse(state["leveling.progress"]) || 0);
+        var seconds = RS.Format.parseDuration(String(state["leveling.timeframe"]));
+        var bad = false;
+        if (isNaN(from) || from < 0) { fromEl.classList.add("input-invalid"); bad = true; }
+        if (!isFinite(seconds) || isNaN(seconds) || seconds < 0) { tfEl.classList.add("input-invalid"); bad = true; }
+        if (bad) { box.innerHTML = row("Input", "Enter a From level and a timeframe (e.g. 2h50min)", "warn"); return; }
+
+        var maxLevel = Number(entry.maxLevel);
+        var hasMax = isFinite(maxLevel) && maxLevel >= 1;
+        if (hasMax && from >= maxLevel) {
+            fromEl.classList.add("input-invalid");
+            box.innerHTML = row("Max level", RS.Format.integer(maxLevel) + ": already at (or past) the max level", "warn");
+            return;
+        }
+
+        var model = RS.Leveling.buildModel(entry);
+        if (!model.eq) {
+            box.innerHTML = row("Costs", "This rune needs an equation or at least 3 known costs in js/data/runeLevels.js.", "warn");
+            return;
+        }
+
+        var luck = RS.AppState.luckNumber();
+        var bulk = RS.AppState.bulkNumber();
+        var speed = RS.AppState.speedNumber();
+        var trials = RS.Time.totalRunesOverTime(bulk, speed, seconds);
+        var copiesBig = RS.Prediction.expectedCopiesFromTrials(drop, luck, trials, openingRune, bulk);
+        var available = copiesBig.toNumber();
+
+        var html = row("Timeframe", RS.Format.duration(seconds));
+        html += row("Expected opens", RS.Numbers.formatNamed(trials.floor()));
+        html += row("Expected copies",
+            copiesBig.gte(1) ? RS.Numbers.format(copiesBig, 4) : copiesBig.gt(0) ? "less than 1" : "0");
+
+        if (!isFinite(available)) {
+            html += row("Level", "Too many copies to calculate (past about 1e308). Try a shorter timeframe.", "warn");
+            box.innerHTML = html;
+            return;
+        }
+
+        var r = RS.Leveling.levelsFromCopies(model, from, available, progress, hasMax ? maxLevel : NaN);
+        var gained = r.level - from;
+        var reached = r.level === 0 ? "0 (not unlocked yet)" : RS.Format.integer(r.level);
+        html += row("Level reached", from + " → " + reached + (r.atLimit ? " (calculation limit)" : ""), "highlight");
+        html += row("Levels gained", RS.Format.integer(gained));
+
+        if (r.atMax) {
+            html += row("Max level", "Reached the max level (" + RS.Format.integer(maxLevel) + ") with copies to spare", "highlight");
+        } else if (!r.atLimit) {
+            var next = RS.Leveling.costAt(model, Math.max(1, r.level));
+            var barText = RS.Numbers.format(new BigNumber(Math.round(r.bar)), 4);
+            html += row("Progress to next level", next.cost === null ? barText :
+                barText + " / " + RS.Numbers.format(next.cost, 4) + (next.estimated ? " (est.)" : ""));
+        }
+
+        if (gained > 0) {
+            var res = RS.Leveling.copiesBetween(model, from, r.level, progress);
+            var conf = RS.Leveling.confidence(model, res);
+            var CONF = { exact: ["Exact", "highlight"], high: ["High", "highlight"], medium: ["Medium", ""], low: ["Low", "warn"] };
+            html += row("Confidence", CONF[conf.level][0] + (conf.level === "exact" ? "" : " · ±" + percentText(conf.relError)), CONF[conf.level][1]);
+        }
+        box.innerHTML = html;
     }
 
     // Collapsible per-level cost list for the chosen range (first and last

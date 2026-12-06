@@ -93,6 +93,13 @@ A rune is only listed in the Leveling tab once it has at least 3 costs in `known
 
 A name that doesn't match a drop in `runes.js` shows a warning in the browser console.
 
+**Time → Level.** The toggle at the top of the Level Calculator switches to the reverse
+question: pick the rune, the level you start at and a timeframe (e.g. `2h50min`), and it
+shows which level you reach. The copies come from the same expected-copies model as the
+Opening tab (your Bulk / Speed / Luck), then the engine finds the highest level those
+copies pay for. It also shows the progress toward the next level and stops at the rune's
+`maxLevel` when one is set. These are expected (average) copies, not a guaranteed roll.
+
 **Confidence.** Level Info rates the estimate Exact / High / Medium / Low, with a
 `±%` and a copies range. It is a rule of thumb, not a statistical interval (the
 real costs are unknown): each estimated level is given the fit's worst miss on the

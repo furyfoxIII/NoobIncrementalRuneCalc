@@ -248,6 +248,50 @@
         };
     };
 
+    // The reverse question: starting at level `from` with `available` copies
+    // to spend (plus `progress` already in the bar), which is the highest
+    // level reached? `maxLevel` (optional) stops the climb at the rune's cap.
+    // Returns { level, atMax, atLimit, spent, bar }:
+    //   spent = copies used to reach `level` (progress already in the bar
+    //           counts as free), bar = copies left over toward level + 1.
+    // Plain numbers. Works by doubling the target level until it is too
+    // expensive, then bisecting, so even levels in the billions take ~100
+    // copiesBetween calls.
+    var SAFE_LEVEL = 9e15; // above this, whole levels stop being exact in a double
+    Leveling.levelsFromCopies = function (model, from, available, progress, maxLevel) {
+        var usedProgress = from >= 1 ? Math.max(0, progress) : 0;
+        var budget = available + usedProgress;
+        var cap = isFinite(maxLevel) && maxLevel > from ? maxLevel : SAFE_LEVEL;
+
+        function need(to) { return Leveling.copiesBetween(model, from, to, 0).copies; }
+        function ok(to) { var n = need(to); return isFinite(n) && n <= budget; }
+
+        var level = from, atMax = false, atLimit = false;
+        if (ok(from + 1)) {
+            // Doubling phase: lo is always affordable, hi is not (or is the cap).
+            var lo = from + 1, step = 1, hi = null;
+            while (hi === null) {
+                var probe = Math.min(cap, lo + step);
+                if (probe <= lo) { hi = lo + 1; break; }          // already at the cap
+                if (ok(probe)) { lo = probe; step *= 2; }
+                else hi = probe;
+                if (lo >= cap) { hi = cap + 1; break; }
+            }
+            // Bisect (lo affordable, hi not) down to adjacent levels.
+            while (hi - lo > 1) {
+                var mid = Math.floor((lo + hi) / 2);
+                if (ok(mid)) lo = mid; else hi = mid;
+            }
+            level = lo;
+            if (isFinite(maxLevel) && maxLevel > from && level >= maxLevel) { level = maxLevel; atMax = true; }
+            else if (level >= SAFE_LEVEL) atLimit = true;
+        }
+        var spent = level > from ? Math.max(0, need(level) - usedProgress) : 0;
+        var bar = level > from ? usedProgress + available - need(level) : usedProgress + available;
+        if (from === 0 && level === 0) bar = available; // not unlocked yet: nothing is banked
+        return { level: level, atMax: atMax, atLimit: atLimit, spent: spent, bar: Math.max(0, bar) };
+    };
+
     // How much to trust the copy count of copiesBetween's result:
     // { level: "exact"|"high"|"medium"|"low", relError, low, high, reasons[] }.
     // A rule-of-thumb rating, not a statistical confidence interval: the

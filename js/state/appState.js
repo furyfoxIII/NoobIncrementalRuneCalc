@@ -27,7 +27,8 @@
         "prism.bulk", "prism.costPerCapsule", "prism.stockpile",
         "prism.overTimeMode", "prism.timeframeText", "prism.targetAmount",
 
-        "leveling.rune", "leveling.from", "leveling.to", "leveling.progress"
+        "leveling.rune", "leveling.from", "leveling.to", "leveling.progress",
+        "leveling.mode", "leveling.timeframe"
     ];
     var STORAGE_PREFIX = "runeSimulator.";
 
@@ -119,7 +120,12 @@
         "leveling.rune": "",
         "leveling.from": "1",
         "leveling.to": "10",
-        "leveling.progress": "0"
+        "leveling.progress": "0",
+
+        // "forward" = rune from level X to level Y -> how long it takes.
+        // "reverse" = start level + a timeframe -> which level you reach.
+        "leveling.mode": "forward",
+        "leveling.timeframe": "1h"
     };
 
     // Event defaults (one track per event rune).
