@@ -81,6 +81,12 @@ marked *est.* in the "Cost per level" list). Max level per rune is optional data
 
 The rune data is in `js/data/runeLevels.js`. Every rune from `runes.js` is already
 listed there (grouped by realm and opening rune), so you only fill in the costs.
+The game shows big costs with 3 significant digits, and it isn't known whether it rounds or
+cuts the rest off, so a cost written with a suffix can be off by one in its last digit either
+way: `2.6m` is 2.59m to 2.61m, `12.5k` is 12.4k to 12.6k, `2m` is 1.99m to 2.01m. The written
+value is the best estimate and the width of the range is added to the error range and the
+confidence rating. Plain numbers (`109`) are exact.
+
 A rune is only listed in the Leveling tab once it has at least 3 costs in `knownLevels` (`maxLevel` doesn't affect that). The equation is worked out automatically.
 
 ```js

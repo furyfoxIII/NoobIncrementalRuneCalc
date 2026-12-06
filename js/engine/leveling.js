@@ -14,7 +14,13 @@
  *
  * --- Cost model ------------------------------------------------------------
  *   cost(L) = a * L^k + c
- *   Known costs are used exactly. The equation fills the gaps (estimates,
+ *   Known costs are used as written. The game shows big costs with 3
+ *   significant digits (and it is not known whether it rounds or cuts the
+ *   rest off), so a cost written with a suffix can be off by one unit of its
+ *   last digit either way: 2.6m means 2.59m to 2.61m, 12.5k means 12.4k to
+ *   12.6k, 2m means 1.99m to 2.01m (a plain number such as 109 is exact).
+ *   The written value is the best estimate; the width feeds the error range.
+ *   The equation fills the gaps (estimates,
  *   rounded to whole copies). It is fitted automatically to the known costs
  *   (3+ points needed) by least squares on the absolute error, the method
  *   that reproduces the community's published equations (e.g. Eternal
@@ -27,29 +33,59 @@
 
     // ---- Parsing --------------------------------------------------------
 
-    // "L1 = 6, L2 = 15, L33 = 1.43k" -> { points: {1: 6, 2: 15, 33: 1430}, errors: [...] }
+    // "L1 = 6, L2 = 15, L33 = 1.43k" ->
+    //   { points: {1: 6, 2: 15, 33: 1430}, ranges: {33: {lo: 1420, hi: 1440}}, errors: [...] }
+    // points = each cost as written; ranges = what it can really be (only for
+    // values written with a suffix, see costRange below).
     // Separators are forgiving (commas, spaces, semicolons, new lines, a
     // missing comma...). "L" is optional and ":" works like "=".
+    //
+    // The game shows large costs with 3 significant digits (trailing zeros
+    // dropped) and we don't know if it rounds or cuts the rest off, so a
+    // value written with a suffix can be one unit of its last digit off in
+    // either direction:
+    //   2.6m -> 2.59m..2.61m    12.5k -> 12.4k..12.6k    2m -> 1.99m..2.01m
+    // If more decimals than that are written, the written precision is used.
+    // Plain numbers (no suffix) are exact.
+    function costRange(mantissaText, suffix, value) {
+        var clean = mantissaText.replace(/,/g, "");
+        var mant = parseFloat(clean);
+        if (!suffix || !(mant > 0)) return { lo: value, hi: value };
+        var decimals = (clean.split(".")[1] || "").length;
+        var expo = Math.floor(Math.log10(mant));
+        var step = Math.min(Math.pow(10, expo - 2), Math.pow(10, -decimals));
+        var outDecimals = Math.min(20, Math.max(decimals, 2 - expo, 0));
+        var lo = RS.Numbers.parse(Math.max(mant - step, 0).toFixed(outDecimals) + suffix);
+        var hi = RS.Numbers.parse((mant + step).toFixed(outDecimals) + suffix);
+        return { lo: lo > 0 && lo < value ? lo : value, hi: hi > value ? hi : value };
+    }
+
     Leveling.parseKnownCosts = function (text) {
         var points = {};
+        var ranges = {};
         var errors = [];
         var s = String(text || "");
         var re = /L?\s*(\d+)\s*[=:]\s*(\d[\d.,]*)([A-Za-z]*)/gi;
         var m, any = false;
         while ((m = re.exec(s)) !== null) {
             var level = parseInt(m[1], 10);
-            var raw = m[2].replace(/,+$/, "") + m[3];
+            var mantissa = m[2].replace(/,+$/, "");
+            var raw = mantissa + m[3];
             var value = RS.Numbers.parse(raw);
             if (level < 1) { errors.push("Level " + level + " is not a level (levels start at 1)"); continue; }
             if (!isFinite(value) || value <= 0) { errors.push("L" + level + ": cannot read the cost \"" + raw + "\""); continue; }
-            if (points[level] !== undefined && points[level] !== Math.round(value)) {
+            var r = costRange(mantissa, m[3], value);
+            var best = Math.round(value);
+            if (points[level] !== undefined && points[level] !== best) {
                 errors.push("L" + level + " is listed twice, the last value is used");
             }
-            points[level] = Math.round(value);
+            points[level] = best;
+            if (r.hi > r.lo) ranges[level] = { lo: Math.round(r.lo), hi: Math.round(r.hi) };
+            else delete ranges[level];
             any = true;
         }
         if (!any && s.trim() !== "") errors.push("No costs found. Write them like: L1 = 6, L2 = 15, L33 = 1.43k");
-        return { points: points, errors: errors };
+        return { points: points, ranges: ranges, errors: errors };
     };
 
     // ---- Fitting --------------------------------------------------------
@@ -136,7 +172,7 @@
         var known = parsed.points;
         var knownCount = Object.keys(known).length;
         var model = {
-            name: entry.name, known: known, knownCount: knownCount,
+            name: entry.name, known: known, ranges: parsed.ranges, knownCount: knownCount,
             maxKnownLevel: knownCount ? Math.max.apply(null, Object.keys(known).map(Number)) : 0,
             knownLevels: Object.keys(known).map(Number).sort(function (a, b) { return a - b; }),
             eq: null, source: "none", fitError: null, errors: parsed.errors.slice(), warnings: []
@@ -162,7 +198,9 @@
 
     // Cost of level L -> { cost, estimated } (cost = null when unknowable).
     Leveling.costAt = function (model, L) {
-        if (model.known[L] !== undefined) return { cost: model.known[L], estimated: false };
+        if (model.known[L] !== undefined) {
+            return { cost: model.known[L], estimated: false };
+        }
         if (!model.eq) return { cost: null, estimated: true };
         var v = model.eq.a * Math.pow(L, model.eq.k) + model.eq.c;
         if (!isFinite(v)) return { cost: null, estimated: true };
@@ -215,11 +253,13 @@
     // unlocked yet", which adds the 1 unlock copy). `progress` = copies
     // already collected toward the next level (ignored from level 0).
     // Returns { copies, estimatedLevels, missingLevels, levels, unlock,
-    //           errorCopies, extrapolatedLevels } with plain numbers.
-    // errorCopies is the likely +/- error of `copies` coming from the
-    // estimated levels (0 when every cost in the range is a known one).
+    //           errorCopies, knownErrorCopies, extrapolatedLevels } with plain numbers.
+    // errorCopies is the likely +/- error of `copies`: the estimated levels
+    // plus knownErrorCopies, the rounding of the known costs (a cost written
+    // 12.5k can be anything from 12.4k to 12.6k). 0 when every cost in the
+    // range is known and written exactly.
     Leveling.copiesBetween = function (model, from, to, progress) {
-        var total = 0, estimatedLevels = 0, missingLevels = 0, errorCopies = 0;
+        var total = 0, estimatedLevels = 0, missingLevels = 0, errorCopies = 0, knownErrorCopies = 0;
         var unlock = from === 0 ? 1 : 0;
         total += unlock;
 
@@ -237,14 +277,20 @@
                 estimatedLevels += edge - pos - seg.missing;
                 missingLevels += seg.missing;
             }
-            if (edge < to) { total += model.known[edge]; pos = edge + 1; }
+            if (edge < to) {
+                total += model.known[edge];
+                var rg = model.ranges[edge];
+                if (rg) knownErrorCopies += (rg.hi - rg.lo) / 2;   // the written value sits in the middle of its range
+                pos = edge + 1;
+            }
         }
+        errorCopies += knownErrorCopies;
 
         var extrapolatedLevels = Math.max(0, to - Math.max(start, model.maxKnownLevel + 1));
         if (from >= 1 && progress > 0) total = Math.max(0, total - progress);
         return {
             copies: total, estimatedLevels: estimatedLevels, missingLevels: missingLevels,
-            levels: to - from, unlock: unlock, errorCopies: errorCopies, extrapolatedLevels: model.eq ? extrapolatedLevels : 0
+            levels: to - from, unlock: unlock, errorCopies: errorCopies, knownErrorCopies: knownErrorCopies, extrapolatedLevels: model.eq ? extrapolatedLevels : 0
         };
     };
 
@@ -254,41 +300,74 @@
     // Returns { level, atMax, atLimit, spent, bar }:
     //   spent = copies used to reach `level` (progress already in the bar
     //           counts as free), bar = copies left over toward level + 1.
-    // Plain numbers. Works by doubling the target level until it is too
-    // expensive, then bisecting, so even levels in the billions take ~100
-    // copiesBetween calls.
+    // Plain numbers. It walks up the levels exactly like copiesBetween does
+    // (known costs as they are, the first 500 estimated levels of a gap one
+    // by one, then chunks about 1% wide) and stops where the copies run out,
+    // bisecting inside that last chunk. One pass, a few thousand steps even
+    // for levels in the quadrillions, so it stays instant while typing.
     var SAFE_LEVEL = 9e15; // above this, whole levels stop being exact in a double
     Leveling.levelsFromCopies = function (model, from, available, progress, maxLevel) {
         var usedProgress = from >= 1 ? Math.max(0, progress) : 0;
         var budget = available + usedProgress;
-        var cap = isFinite(maxLevel) && maxLevel > from ? maxLevel : SAFE_LEVEL;
+        var hasMax = isFinite(maxLevel) && maxLevel > from;
+        var cap = hasMax ? maxLevel : SAFE_LEVEL;
 
-        function need(to) { return Leveling.copiesBetween(model, from, to, 0).copies; }
-        function ok(to) { var n = need(to); return isFinite(n) && n <= budget; }
-
-        var level = from, atMax = false, atLimit = false;
-        if (ok(from + 1)) {
-            // Doubling phase: lo is always affordable, hi is not (or is the cap).
-            var lo = from + 1, step = 1, hi = null;
-            while (hi === null) {
-                var probe = Math.min(cap, lo + step);
-                if (probe <= lo) { hi = lo + 1; break; }          // already at the cap
-                if (ok(probe)) { lo = probe; step *= 2; }
-                else hi = probe;
-                if (lo >= cap) { hi = cap + 1; break; }
-            }
-            // Bisect (lo affordable, hi not) down to adjacent levels.
-            while (hi - lo > 1) {
-                var mid = Math.floor((lo + hi) / 2);
-                if (ok(mid)) lo = mid; else hi = mid;
-            }
-            level = lo;
-            if (isFinite(maxLevel) && maxLevel > from && level >= maxLevel) { level = maxLevel; atMax = true; }
-            else if (level >= SAFE_LEVEL) atLimit = true;
+        function chunkCost(L, end) {          // levels L..end-1, midpoint rule
+            var mid = (L + end - 1) / 2;
+            var v = model.eq.a * Math.pow(mid, model.eq.k) + model.eq.c;
+            return Math.max(1, v) * (end - L);
         }
-        var spent = level > from ? Math.max(0, need(level) - usedProgress) : 0;
-        var bar = level > from ? usedProgress + available - need(level) : usedProgress + available;
-        if (from === 0 && level === 0) bar = available; // not unlocked yet: nothing is banked
+
+        var level = from, cum = 0;
+        var unlock = from === 0 ? 1 : 0;
+        var ok = true;
+        if (from === 0) {                      // the first copy only unlocks the rune
+            if (budget >= 1) { level = 1; cum = 1; } else ok = false;
+        }
+
+        if (ok) {
+            var pos = Math.max(1, from);       // next level whose cost is added
+            var ks = model.knownLevels, ki = 0, gapStart = null;
+            while (pos < cap) {
+                while (ki < ks.length && ks[ki] < pos) ki++;
+                var c;
+                if (model.known[pos] !== undefined) {           // a known cost
+                    c = model.known[pos];
+                    if (cum + c > budget) break;
+                    cum += c; pos++; level = pos; gapStart = null;
+                    continue;
+                }
+                if (!model.eq) break;                           // nothing to estimate with
+                if (gapStart === null) gapStart = pos;
+                if (pos - gapStart < 500) {                     // first 500 levels one by one
+                    c = Leveling.costAt(model, pos).cost;
+                    if (cum + c > budget) break;
+                    cum += c; pos++; level = pos;
+                    continue;
+                }
+                var gapEnd = ki < ks.length ? Math.min(ks[ki], cap) : cap;
+                var step = Math.max(1, Math.floor(pos * 0.01));
+                var end = Math.min(gapEnd, pos + step);
+                c = chunkCost(pos, end);
+                if (cum + c <= budget) { cum += c; pos = end; level = pos; continue; }
+                // The copies run out inside this chunk: find how far into it.
+                var lo = 0, hi = end - pos;                     // lo affordable, hi not
+                while (hi - lo > 1) {
+                    var mid = Math.floor((lo + hi) / 2);
+                    if (cum + chunkCost(pos, pos + mid) <= budget) lo = mid; else hi = mid;
+                }
+                if (lo > 0) { cum += chunkCost(pos, pos + lo); level = pos + lo; }
+                break;
+            }
+        }
+
+        var atMax = hasMax && level >= maxLevel;
+        if (atMax) level = maxLevel;
+        var atLimit = !atMax && level >= SAFE_LEVEL;
+        var gained = level > from;
+        var spent = gained ? Math.max(0, cum - usedProgress) : 0;
+        var bar = gained ? usedProgress + available - cum : usedProgress + available;
+        if (from === 0 && level === 0) bar = available;        // not unlocked yet: nothing is banked
         return { level: level, atMax: atMax, atLimit: atLimit, spent: spent, bar: Math.max(0, bar) };
     };
 
@@ -300,17 +379,22 @@
     // far past the known levels the estimate reaches.
     Leveling.confidence = function (model, res) {
         var total = res.copies;
-        if (res.estimatedLevels === 0) {
+        if (res.estimatedLevels === 0 && !(res.knownErrorCopies > 0)) {
             return { level: "exact", relError: 0, low: total, high: total, reasons: ["every cost in this range is a known one"] };
         }
         var rel = total > 0 ? Math.min(1, res.errorCopies / total) : 0;
         var level = rel <= 0.03 ? "high" : rel <= 0.12 ? "medium" : "low";
-        var reasons = [res.estimatedLevels + " of " + (res.levels - (res.unlock ? 1 : 0)) + " levels estimated from a fitted equation"];
-        reasons.push(model.knownCount === 3 ?
-            "only 3 known costs (a 3-point fit can't be checked)" :
-            model.knownCount + " known costs, fit off by up to " + Math.max(1, Math.round(model.fitError * 100)) + "% on them");
-        if (res.extrapolatedLevels > 0) {
-            reasons.push(res.extrapolatedLevels + " level" + (res.extrapolatedLevels === 1 ? "" : "s") + " past the last known level (L" + model.maxKnownLevel + ")");
+        var reasons = [];
+        if (res.estimatedLevels === 0) {
+            reasons.push("every cost in this range is known, but written costs can be off by one in the last digit (12.5k means 12.4k to 12.6k)");
+        } else {
+            reasons.push(res.estimatedLevels + " of " + (res.levels - (res.unlock ? 1 : 0)) + " levels estimated from a fitted equation");
+            reasons.push(model.knownCount === 3 ?
+                "only 3 known costs (a 3-point fit can't be checked)" :
+                model.knownCount + " known costs, fit off by up to " + Math.max(1, Math.round(model.fitError * 100)) + "% on them");
+            if (res.extrapolatedLevels > 0) {
+                reasons.push(res.extrapolatedLevels + " level" + (res.extrapolatedLevels === 1 ? "" : "s") + " past the last known level (L" + model.maxKnownLevel + ")");
+            }
         }
         return {
             level: level, relError: rel,

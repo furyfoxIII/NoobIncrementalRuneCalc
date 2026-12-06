@@ -112,7 +112,24 @@
     // 0.034 -> "3.4%", 0.2 -> "20%", 0.004 -> "0.4%"
     function percentText(frac) {
         var pct = frac * 100;
+        if (pct < 0.1) return "under 0.1%";
         return (pct >= 10 ? Math.round(pct) : Math.round(pct * 10) / 10) + "%";
+    }
+    // "Medium · ±5%" (or "High · under ±0.1%" for tiny errors).
+    function confidenceText(label, conf) {
+        if (conf.level === "exact") return label;
+        var p = percentText(conf.relError);
+        return label + " · " + (p.indexOf("under") === 0 ? "under ±0.1%" : "±" + p);
+    }
+    // Two numbers as a range, with enough digits that both ends differ.
+    function rangeText(lo, hi) {
+        var a, b;
+        for (var sig = 3; sig <= 8; sig++) {
+            a = RS.Numbers.format(new BigNumber(Math.round(lo)), sig);
+            b = RS.Numbers.format(new BigNumber(Math.round(hi)), sig);
+            if (a !== b) break;
+        }
+        return a + " – " + b;
     }
 
     function readLevel(text) {
@@ -185,11 +202,9 @@
 
         var conf = RS.Leveling.confidence(model, res);
         var CONF = { exact: ["Exact", "highlight"], high: ["High", "highlight"], medium: ["Medium", ""], low: ["Low", "warn"] };
-        var confText = CONF[conf.level][0] + (conf.level === "exact" ? "" : " · ±" + percentText(conf.relError));
-        html += row("Confidence", confText, CONF[conf.level][1]);
+        html += row("Confidence", confidenceText(CONF[conf.level][0], conf), CONF[conf.level][1]);
         if (conf.level !== "exact" && copies.gt(0)) {
-            html += row("Copies range", RS.Numbers.format(new BigNumber(Math.round(conf.low)), 3) + " – " +
-                RS.Numbers.format(new BigNumber(Math.round(conf.high)), 3));
+            html += row("Copies range", rangeText(conf.low, conf.high));
         }
         if (!copies.gt(0)) {
             html += row("Time", "Your progress already covers it", "highlight");
@@ -279,27 +294,41 @@
             var res = RS.Leveling.copiesBetween(model, from, r.level, progress);
             var conf = RS.Leveling.confidence(model, res);
             var CONF = { exact: ["Exact", "highlight"], high: ["High", "highlight"], medium: ["Medium", ""], low: ["Low", "warn"] };
-            html += row("Confidence", CONF[conf.level][0] + (conf.level === "exact" ? "" : " · ±" + percentText(conf.relError)), CONF[conf.level][1]);
+            html += row("Confidence", confidenceText(CONF[conf.level][0], conf), CONF[conf.level][1]);
         }
         box.innerHTML = html;
     }
 
     // Collapsible per-level cost list for the chosen range (first and last
     // six levels when the range is long).
+    // Above 2^53 (~9e15) a double can't count whole numbers any more
+    // (L + 1 === L), so the levels there are shown rounded, like "1.00Qn".
+    var EXACT_LEVEL = 9e15;
+    function levelText(L) {
+        return L < EXACT_LEVEL ? String(L) : RS.Numbers.format(L, 4);
+    }
     function renderCostTable(model, from, to) {
         var first = Math.max(1, from), last = to - 1;
         if (last < first) return;
         var levels = [], i;
         if (last - first + 1 <= 12) { for (i = first; i <= last; i++) levels.push(i); }
         else {
-            for (i = first; i < first + 6; i++) levels.push(i);
+            for (i = 0; i < 6; i++) { if (levels.length === 0 || first + i > levels[levels.length - 1]) levels.push(first + i); }
             levels.push(null);
-            for (i = last - 5; i <= last; i++) levels.push(i);
+            // Last six levels. Beyond 2^53 they can't be told apart, so
+            // build them from the top and skip repeats instead of looping.
+            var tail = [];
+            for (i = 5; i >= 0; i--) {
+                var v = last - i;
+                if (tail.length === 0 || v > tail[tail.length - 1]) tail.push(v);
+            }
+            levels = levels.concat(tail);
         }
         var rows = levels.map(function (L) {
             if (L === null) return '<tr><td colspan="3" class="level-gap">…</td></tr>';
             var c = RS.Leveling.costAt(model, L);
-            return '<tr><td>' + L + ' → ' + (L + 1) + '</td><td>' +
+            var big = L >= EXACT_LEVEL;
+            return '<tr><td>' + (big ? "≈ " : "") + levelText(L) + ' → ' + (big ? "next" : levelText(L + 1)) + '</td><td>' +
                 (c.cost === null ? "?" : RS.Numbers.format(c.cost, 4)) + '</td><td>' +
                 (c.estimated ? '<span class="level-est">est.</span>' : '<span class="level-known">known</span>') + '</td></tr>';
         }).join("");
