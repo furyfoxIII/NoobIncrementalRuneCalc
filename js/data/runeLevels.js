@@ -945,7 +945,7 @@
 
         {
             name: "Legends of the Woods",
-            knownLevels: "L1 = 9, L2 = 25",
+            knownLevels: "L1 = 9, L2 = 25, L3 = 53",
             maxLevel: null
         },
 
