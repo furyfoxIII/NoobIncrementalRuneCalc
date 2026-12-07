@@ -1,5 +1,5 @@
 /*
- * tabs.js — switch between Opening, Leveling, and Economy tabs.
+ * tabs.js — switch between Opening and Leveling tabs.
  */
 (function () {
     window.RS = window.RS || {};

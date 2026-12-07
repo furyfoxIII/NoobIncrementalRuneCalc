@@ -865,9 +865,89 @@
         {
             name: "Frozen Water",
             knownLevels: "L1 = 545, L7 = 114m, L30 = 9.31T, L68 = 6.47Qd, L104 = 197Qd, L184 = 19.6Qn",
+            maxLevel: 185
+        },
+
+        {
+            name: "Winter Wonder",
+            knownLevels: "L2 = 110, L3 = 343, L4 = 804, L5 = 1.6k, L6 = 2.83k, L7 = 4.62k, L10 = 14.7k",
             maxLevel: null
         },
 
+        {
+            name: "Frostwave",
+            knownLevels: "L1 = 9, L2 = 23, L3 = 49, L4 = 84",
+            maxLevel: null
+        },
+
+
+        // ===================== Realm 2 / Lumber Jack =====================
+
+        {
+            name: "Tree",
+            knownLevels: "",
+            maxLevel: null
+        },
+
+        {
+            name: "Sap",
+            knownLevels: "",
+            maxLevel: null
+        },
+
+        {
+            name: "Log",
+            knownLevels: "",
+            maxLevel: null
+        },
+
+        {
+            name: "Timber",
+            knownLevels: "",
+            maxLevel: null
+        },
+
+        {
+            name: "Stick",
+            knownLevels: "",
+            maxLevel: null
+        },
+
+        {
+            name: "Hard Wood",
+            knownLevels: "",
+            maxLevel: null
+        },
+
+        {
+            name: "Forest",
+            knownLevels: "",
+            maxLevel: null
+        },
+
+        {
+            name: "Woodland",
+            knownLevels: "",
+            maxLevel: null
+        },
+
+        {
+            name: "Stump",
+            knownLevels: "",
+            maxLevel: null
+        },
+
+        {
+            name: "Deepwood",
+            knownLevels: "",
+            maxLevel: null
+        },
+
+        {
+            name: "Legends of the Woods",
+            knownLevels: "L1 = 9, L2 = 25",
+            maxLevel: null
+        },
 
         // ===================== Realm 3 / Dunes =====================
 

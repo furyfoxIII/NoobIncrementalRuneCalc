@@ -101,8 +101,7 @@
         // multiplied by the per-rune cost. It is NOT rounded up to whole
         // bulk-batches (that would impose an artificial bulk*price minimum
         // even when far fewer than a full batch's worth of runes were
-        // needed), matching how the Economy tab treats currency as buying
-        // individual opens rather than whole actions.
+        // needed), so cost is based on individual opens rather than whole actions.
         var costPerUnit;
         if (opts.openingRune) {
             costPerUnit = RS.Numbers.parseBig(opts.openingRune.cost.amount);

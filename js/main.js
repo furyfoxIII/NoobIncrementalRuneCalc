@@ -11,7 +11,6 @@
         RS.PlayerInputs.init();
         RS.DropList.render();
         RS.PredictionPanel.init();
-        RS.EconomyPanel.init();
         RS.OpeningInfoPanel.showPlaceholder();
         RS.PrismPanel.init();
         RS.LevelingPanel.init();
@@ -24,7 +23,6 @@
             RS.OpeningRuneSelector.rebuild();
             RS.PlayerInputs.sync();
             RS.DropList.render();
-            RS.EconomyPanel.updateLabel();
             RS.PrismPanel.sync();
             RS.LevelingPanel.sync();
         });

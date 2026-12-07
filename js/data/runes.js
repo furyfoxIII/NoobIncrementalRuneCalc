@@ -1018,6 +1018,96 @@ RS.RuneDatabase = [
                         name: "Frozen Water",
                         baseChance: "100OcQg",
                         type: "Basic"
+                    },
+
+                    {
+                        name: "Winter Wonder",
+                        baseChance: "3Qdsg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Frostwave",
+                        baseChance: "2qg",
+                        type: "Noobinial"
+                    }
+                ]
+            },
+
+            {
+                name: "Lumber Jack",
+
+                cost: {
+                    currency: "Wood",
+                    amount: "5e117"
+                },
+
+                drops: [
+                    {
+                        name: "Tree",
+                        baseChance: "1.01",
+                        type: "Basic",
+                        cap: "1.01"
+                    },
+
+                    {
+                        name: "Sap",
+                        baseChance: "20OcVt",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Log",
+                        baseChance: "35TTg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Timber",
+                        baseChance: "60OcTg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Stick",
+                        baseChance: "100Tqg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Hard Wood",
+                        baseChance: "150Ocqg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Forest",
+                        baseChance: "225TQg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Woodland",
+                        baseChance: "300OcQg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Stump",
+                        baseChance: "17.5Qdsg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Deepwood",
+                        baseChance: "200Qdsg",
+                        type: "Basic"
+                    },
+
+                    {
+                        name: "Legends of the Woods",
+                        baseChance: "10qg",
+                        type: "Noobinial"
                     }
                 ]
             }

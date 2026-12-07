@@ -9,7 +9,7 @@
  * All functions are pure & stateless — they take numbers / numeric strings /
  * BigNumbers in and return BigNumbers (Prism amounts and times can exceed
  * the plain-double range) or plain objects, matching the style of time.js
- * and economy.js. Bulk and capsules/sec stay plain numbers (bulk is capped
+ * and clones.js. Bulk and capsules/sec stay plain numbers (bulk is capped
  * at PRISM_BULK_MAX).
  */
 (function () {

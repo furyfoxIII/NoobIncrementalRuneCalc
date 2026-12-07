@@ -3,8 +3,7 @@
  * Prediction figures (expected opens, time, cost) plus a per-rune
  * breakdown of what you'd expect to get along the way, for however many
  * individual opens the last Prediction required. Reuses
- * RS.Prediction.expectedCopiesFromTrials — the same math the Economy tab
- * uses — just driven by the Prediction's trial count instead of currency.
+ * RS.Prediction.expectedCopiesFromTrials — driven by the Prediction's trial count.
  *
  * Per-rune counts are floored to whole numbers — you can't have obtained
  * a fractional rune, so an expectation like 0.006 is shown as 0, and rows

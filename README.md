@@ -4,8 +4,7 @@ Made by furyfoxIII.
 
 A client-side calculator for a rune-opening incremental game. Tell it your
 Bulk, Speed and Luck and it predicts how long it will take (and how much it
-will cost) to get X copies of a rune, what a pile of currency is expected to
-buy, and how long your Prism income lasts. Everything runs in the browser;
+will cost) to get X copies of a rune, and how long your Prism income lasts. Everything runs in the browser;
 there is no server and no build step.
 
 ## Running it
@@ -59,9 +58,6 @@ Opening tab:
   than `1/odds / rate`, because the pity guarantee shortens the average, unless
   your bulk is far above the pity threshold, where pity fires at most once per
   action and barely matters; hover the time pill for details.)
-
-Economy tab: enter an amount of currency to see how many individual runes
-it buys, how long that takes, and the expected copies of every drop.
 
 ### Leveling tab
 
@@ -255,13 +251,7 @@ limit shows rounding of a trial or two on very small totals. Before the exact
 path existed, the Gamma fit alone was off by up to ~90% at P1 for 2 successes of a
 pity drop.
 
-### 5. Economy
-
-Opens bought = `floor(currency / cost per rune)`. Expected copies of a drop =
-`opens / E[T] x COPIES_PER_SUCCESS`. This is an average, so it can be
-fractional, while the Prediction tab rounds up to whole successes.
-
-### 6. Prism
+### 5. Prism
 
 Income/second = `perCycle / cycleSeconds`. Capsules/second = `bulk / interval`
 (interval 1 s, or 0.9 s with Minion Master; bulk clamped to 1-20). If spending
@@ -318,7 +308,7 @@ fonts/                bundled web fonts
 lib/bignumber.min.js  small mantissa/exponent big-number class
 js/config.js          constants (pity multiplier, copies per success, defaults, ...)
 js/data/              rune database, name colors, rune level data (runeLevels.js)
-js/engine/            pure maths: luck, pity, clones, variance, prediction, economy, prism, leveling, time, numbers
+js/engine/            pure maths: luck, pity, clones, variance, prediction, prism, leveling, time, numbers
 js/state/appState.js  single source of truth + localStorage persistence
 js/ui/                one module per panel
 ```

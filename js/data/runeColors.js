@@ -438,6 +438,19 @@
         "Oni of Doom":          ["#00ffb0", "#00d890"],
         "Oni Supreme":          ["#00ffb0", "#12d8a0", "#00c890"],
 
+        // ---- Realm 2: Lumber Jack ----
+        "Tree":                 ["#4cd137", "#2fb52a"],
+        "Sap":                  ["#ffb020", "#ff8a00"],
+        "Log":                  ["#d4470f", "#b83a0a"],
+        "Timber":               ["#f07030", "#d85a1e"],
+        "Stick":                ["#f0c0b4", "#d8a090"],
+        "Hard Wood":            ["#e04a14", "#c23a0c"],
+        "Forest":               ["#44d63c", "#2fb52a"],
+        "Woodland":             ["#f0a82a", "#9ccf30"],
+        "Stump":                ["#f4b8a0", "#e09a80"],
+        "Deepwood":             ["#2e3d1c", "#1f2c12"],
+        "Legends of the Woods": ["#3de03a", "#ff8c1a"],
+
         // ---- Event: Football ----
         "Scuff":         ["#debdd4"],
         "Fade":          ["#cd752d"],

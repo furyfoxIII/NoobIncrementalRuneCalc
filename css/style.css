@@ -401,15 +401,6 @@ select.input {
 .opening-info-panel { grid-column: 1; grid-row: 2; }
 .drop-list-panel { grid-column: 2; grid-row: 1 / span 2; }
 
-/* ---------- Economy tab layout ---------- */
-
-.economy-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
-    gap: 14px;
-    align-items: start;
-}
-
 /* ---------- Prism tab layout ---------- */
 
 .prism-body { grid-template-columns: 1fr; }
@@ -700,7 +691,6 @@ select.input {
     .opening-info-body { grid-template-columns: 1fr; row-gap: 12px; }
     .opening-info-list { justify-content: center; }
     .prediction-panel, .opening-info-panel, .drop-list-panel { grid-column: 1; grid-row: auto; }
-    .economy-grid { grid-template-columns: 1fr; }
     .prism-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
     .prism-settings-panel, .prism-income-panel, .prism-sustain-panel { grid-column: 1; grid-row: auto; }
     .timeframe-row { grid-template-columns: 1fr; }
