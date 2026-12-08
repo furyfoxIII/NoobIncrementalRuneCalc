@@ -2261,7 +2261,7 @@
 
         {
             name: "Ultimate Weapons",
-            knownLevels: "L3 = 31, L5 = 72, L6 = 99, L15 = 507, L25 = 1.29k, L162 = 42.5k",
+            knownLevels: "L3 = 31, L5 = 72, L6 = 99, L15 = 507, L25 = 1.29k, L162 = 42.5k, L212 = 70.4k",
             maxLevel: null
         },
 
