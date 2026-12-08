@@ -858,19 +858,19 @@
 
         {
             name: "Ice Age",
-            knownLevels: "L1 = 6.12k, L3 = 36.4m, L6 = 36.5B, L14 = 361T, L45 = 199Qn, L128 = 33Sp",
+            knownLevels: "",
             maxLevel: 180
         },
 
         {
             name: "Frozen Water",
-            knownLevels: "L1 = 545, L7 = 114m, L30 = 9.31T, L68 = 6.47Qd, L104 = 197Qd, L184 = 19.6Qn",
+            knownLevels: "",
             maxLevel: 185
         },
 
         {
             name: "Winter Wonder",
-            knownLevels: "L2 = 110, L3 = 343, L4 = 804, L5 = 1.6k, L6 = 2.83k, L7 = 4.62k, L10 = 14.7k, L36 = 1.07m",
+            knownLevels: "",
             maxLevel: null
         },
 
@@ -945,7 +945,7 @@
 
         {
             name: "Legends of the Woods",
-            knownLevels: "L1 = 9, L2 = 25, L3 = 53",
+            knownLevels: "L1 = 9, L2 = 25, L3 = 53, L4 = 92",
             maxLevel: null
         },
 
@@ -2192,7 +2192,7 @@
 
         {
             name: "Divine Gates",
-            knownLevels: "L2 = 15, L3 = 28, L4 = 45, L5 = 64, L12 = 289, L33 = 1.75k, L83 = 9.32k",
+            knownLevels: "L2 = 15, L3 = 28, L4 = 45, L5 = 64, L12 = 289, L33 = 1.75k, L83 = 9.32k, L219 = 54.7k",
             maxLevel: null
         },
 
@@ -2237,19 +2237,19 @@
 
         {
             name: "Shogun",
-            knownLevels: "L265 = 36Sp",
+            knownLevels: "",
             maxLevel: 700
         },
 
         {
             name: "Way of the Warrior",
-            knownLevels: "L53 = 39.4T",
+            knownLevels: "",
             maxLevel: 675
         },
 
         {
             name: "Fight Strategy",
-            knownLevels: "L2 = 65, L6 = 1.11k",
+            knownLevels: "",
             maxLevel: 650
         },
 
@@ -2261,7 +2261,7 @@
 
         {
             name: "Ultimate Weapons",
-            knownLevels: "L3 = 31, L5 = 72, L6 = 99, L15 = 507, L25 = 1.29k",
+            knownLevels: "L3 = 31, L5 = 72, L6 = 99, L15 = 507, L25 = 1.29k, L162 = 42.5k",
             maxLevel: null
         },
 
@@ -2330,7 +2330,7 @@
 
         {
             name: "Oni Supreme",
-            knownLevels: "L1 = 7, L3 = 33, L11 = 338, L12 = 396, L16 = 679, L17 = 762",
+            knownLevels: "L1 = 7, L3 = 33, L11 = 338, L12 = 396, L16 = 679, L17 = 762, L42 = 4.26k",
             maxLevel: null
         },
 
