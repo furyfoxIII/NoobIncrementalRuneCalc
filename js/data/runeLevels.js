@@ -870,7 +870,7 @@
 
         {
             name: "Winter Wonder",
-            knownLevels: "",
+            knownLevels: "L2 = 110, L3 = 343, L4 = 804, L5 = 1.6k, L6 = 2.83k, L7 = 4.62k, L10 = 14.7k, L36 = 1.07m",
             maxLevel: null
         },
 
@@ -2124,7 +2124,7 @@
         {
             name: "Untouchable Sakura",
             knownLevels: "L10 = 182, L20 = 596, L30 = 1.21k, L47 = 2.66k, L73 = 5.77k, L214 = 38.79k",
-            maxLevel: null
+            maxLevel: 235
         },
 
 
@@ -2193,7 +2193,7 @@
         {
             name: "Divine Gates",
             knownLevels: "L2 = 15, L3 = 28, L4 = 45, L5 = 64, L12 = 289, L33 = 1.75k, L83 = 9.32k, L219 = 54.7k",
-            maxLevel: null
+            maxLevel: 230
         },
 
 
