@@ -2330,7 +2330,7 @@
 
         {
             name: "Oni Supreme",
-            knownLevels: "L1 = 7, L3 = 33, L11 = 338, L12 = 396, L16 = 679, L17 = 762, L42 = 4.26k",
+            knownLevels: "L1 = 7, L3 = 33, L11 = 338, L12 = 396, L16 = 679, L17 = 762, L42 = 4.26k, L66 = 10.19k",
             maxLevel: null
         },
 
