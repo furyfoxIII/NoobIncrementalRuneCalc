@@ -429,19 +429,19 @@
 
         {
             name: "Network",
-            knownLevels: "L72 = 5.0e110",
+            knownLevels: "",
             maxLevel: 5000
         },
 
         {
             name: "Security",
-            knownLevels: "L87 = 503OcVt",
+            knownLevels: "",
             maxLevel: 5000
         },
 
         {
             name: "WLAN",
-            knownLevels: "L92 = 4.62DVt",
+            knownLevels: "",
             maxLevel: 5000
         },
 
@@ -510,25 +510,25 @@
 
         {
             name: "Potential",
-            knownLevels: "L10 = 11.6SxDe",
+            knownLevels: "",
             maxLevel: 111
         },
 
         {
             name: "Limitless",
-            knownLevels: "L5 = 86.6Sp",
+            knownLevels: "",
             maxLevel: 500
         },
 
         {
             name: "Incomparable",
-            knownLevels: "L3 = 510Qd",
+            knownLevels: "",
             maxLevel: 550
         },
 
         {
             name: "Unfathomable",
-            knownLevels: "L1 = 22m",
+            knownLevels: "",
             maxLevel: 850
         },
 
@@ -546,13 +546,13 @@
 
         {
             name: "Untouchable",
-            knownLevels: "L8 = 653B",
+            knownLevels: "",
             maxLevel: 5000
         },
 
         {
             name: "Unstoppable",
-            knownLevels: "L1 = 545",
+            knownLevels: "",
             maxLevel: 10000
         },
 
@@ -822,37 +822,37 @@
 
         {
             name: "Snowflake",
-            knownLevels: "L15 = 20.9T, L39 = 315Qd, L45 = 1.35Qn, L107 = 9.44Sx",
+            knownLevels: "",
             maxLevel: 150
         },
 
         {
             name: "Cold",
-            knownLevels: "L1 = 2.88k, L2 = 302k, L3 = 8.02m, L7 = 18.79B, L25 = 6.67Qd, L31 = 61.1Qd, L85 = 2.16Sx",
+            knownLevels: "",
             maxLevel: 155
         },
 
         {
             name: "Freezing",
-            knownLevels: "L1 = 3.32k, L2 = 377k, L6 = 6.4B, L15 = 64.2T, L48 = 12.6Qn, L88 = 7.81Sx, L131 = 539Sx",
+            knownLevels: "",
             maxLevel: 160
         },
 
         {
             name: "Frozen",
-            knownLevels: "L1 = 3.83k, L3 = 14.2m, L6 = 9.66B, L9 = 574B, L20 = 2.43Qd, L81 = 8.26Sx, L139 = 2.9Sp",
+            knownLevels: "",
             maxLevel: 165
         },
 
         {
             name: "The North",
-            knownLevels: "L1 = 4.46k, L3 = 19.2m, L6 = 14.8B, L10 = 2.88T, L20 = 4.75Qd, L85 = 37.1Sx, L132 = 4.84Sp",
+            knownLevels: "",
             maxLevel: 170
         },
 
         {
             name: "Snowman",
-            knownLevels: "L1 = 5.2k, L3 = 26.29m, L6 = 23.1B, L10 = 4.97T, L21 = 16.29Qd, L72 = 15.8Sx, L170 = 258Sp",
+            knownLevels: "",
             maxLevel: 175
         },
 
@@ -870,13 +870,13 @@
 
         {
             name: "Winter Wonder",
-            knownLevels: "L2 = 110, L3 = 343, L4 = 804, L5 = 1.6k, L6 = 2.83k, L7 = 4.62k, L10 = 14.7k",
+            knownLevels: "L2 = 110, L3 = 343, L4 = 804, L5 = 1.6k, L6 = 2.83k, L7 = 4.62k, L10 = 14.7k, L36 = 1.07m",
             maxLevel: null
         },
 
         {
             name: "Frostwave",
-            knownLevels: "L1 = 9, L2 = 23, L3 = 49, L4 = 84",
+            knownLevels: "L1 = 9, L2 = 23, L3 = 49, L4 = 84, L5 = 130",
             maxLevel: null
         },
 
@@ -886,60 +886,60 @@
         {
             name: "Tree",
             knownLevels: "",
-            maxLevel: null
+            maxLevel: 170
         },
 
         {
             name: "Sap",
             knownLevels: "",
-            maxLevel: null
+            maxLevel: 175
         },
 
         {
             name: "Log",
             knownLevels: "",
-            maxLevel: null
+            maxLevel: 180
         },
 
         {
             name: "Timber",
             knownLevels: "",
-            maxLevel: null
+            maxLevel: 185
         },
 
         {
             name: "Stick",
             knownLevels: "",
-            maxLevel: null
+            maxLevel: 190
         },
 
         {
             name: "Hard Wood",
             knownLevels: "",
-            maxLevel: null
+            maxLevel: 195
         },
 
         {
             name: "Forest",
             knownLevels: "",
-            maxLevel: null
+            maxLevel: 200
         },
 
         {
             name: "Woodland",
             knownLevels: "",
-            maxLevel: null
+            maxLevel: 205
         },
 
         {
             name: "Stump",
-            knownLevels: "",
+            knownLevels: "L2 = 98, L3 = 296, L4 = 679, L5 = 1.32k, L8 = 5.65k",
             maxLevel: null
         },
 
         {
             name: "Deepwood",
-            knownLevels: "",
+            knownLevels: "L1 = 19, L2 = 90, L3 = 265, L4 = 596",
             maxLevel: null
         },
 
@@ -1160,31 +1160,31 @@
 
         {
             name: "Mini Noob",
-            knownLevels: "L183 = 24.3QnDe, L18565 = 86.7NoVt",
+            knownLevels: "",
             maxLevel: 30000
         },
 
         {
             name: "Noob",
-            knownLevels: "L121 = 16.5TDe, L14142 = 5.46SpVt",
+            knownLevels: "",
             maxLevel: 25000
         },
 
         {
             name: "Big Noob",
-            knownLevels: "L29 = 5.24Sp, L10781 = 461Vt",
+            knownLevels: "",
             maxLevel: 22500
         },
 
         {
             name: "Huge Noob",
-            knownLevels: "L1 = 2.61k, L10918 = 7.13TDe",
+            knownLevels: "",
             maxLevel: 20000
         },
 
         {
             name: "Giant Noob",
-            knownLevels: "L3172 = 6.29Qd, L4750 = 35.69Qd, L6991 = 189Qd",
+            knownLevels: "",
             maxLevel: 17500
         },
 
@@ -1217,19 +1217,19 @@
 
         {
             name: "Moonlight",
-            knownLevels: "L4 = 3.39Qd",
+            knownLevels: "",
             maxLevel: 650
         },
 
         {
             name: "Sunlight",
-            knownLevels: "L2 = 3.49B",
+            knownLevels: "",
             maxLevel: 500
         },
 
         {
             name: "Invasion",
-            knownLevels: "L1 = 297k",
+            knownLevels: "",
             maxLevel: 450
         },
 
@@ -1241,13 +1241,13 @@
 
         {
             name: "Universe",
-            knownLevels: "L9 = 1.95Qd",
+            knownLevels: "",
             maxLevel: 375
         },
 
         {
             name: "Gravity",
-            knownLevels: "L2 = 8.19m",
+            knownLevels: "",
             maxLevel: 350
         },
 
@@ -1712,31 +1712,31 @@
 
         {
             name: "Pro",
-            knownLevels: "L3 = 377B, L26425 = 7.96SxVt, L78355 = 3.21NoVt",
+            knownLevels: "",
             maxLevel: 165000
         },
 
         {
             name: "Very Pro",
-            knownLevels: "L21610 = 5.46QdVt, L67620 = 1.77SpVt",
+            knownLevels: "",
             maxLevel: 150000
         },
 
         {
             name: "Insanely Pro",
-            knownLevels: "L4880 = 144QnDe, L14824 = 371SpDe, L20329 = 24.6OcDe",
+            knownLevels: "",
             maxLevel: 150000
         },
 
         {
             name: "Dedicated Pro",
-            knownLevels: "L407 = 1.06Sx, L2525 = 1.33Oc, L5396 = 457Oc, L19024 = 7.44De",
+            knownLevels: "",
             maxLevel: 125000
         },
 
         {
             name: "Awakened Pro",
-            knownLevels: "L1 = 7, L10 = 241, L317 = 147k, L335 = 163k, L1150 = 1.66m, L15171 = 213m",
+            knownLevels: "",
             maxLevel: 100000
         },
 
