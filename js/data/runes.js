@@ -1,4 +1,4 @@
-// Rune Simulator — furyfoxIII
+// Rune Simulator by furyfoxIII
 (function () {
 
 window.RS = window.RS || {};
@@ -30,74 +30,74 @@ RS.RuneDatabase = [
                         type: "Basic",
                         cap: "6.67"
                     },
-                    
+
                     {
                         name: "Trained",
                         baseChance: "33.29",
                         type: "Basic",
                         cap: "10"
                     },
-                    
+
                     {
                         name: "Skilled",
                         baseChance: "200",
                         type: "Basic",
                         cap: "10"
                     },
-                    
+
                     {
                         name: "Expert",
                         baseChance: "50K",
                         type: "Basic",
                         cap: "10"
                     },
-                    
+
                     {
                         name: "Master",
                         baseChance: "1M",
                         type: "Basic",
                         cap: "10"
                     },
-                    
+
                     {
                         name: "Grandmaster",
                         baseChance: "40M",
                         type: "Basic",
                         cap: "10"
                     },
-                    
+
                     {
                         name: "Celestial",
                         baseChance: "625B",
                         type: "Basic",
                         cap: "15.1"
                     },
-                    
+
                     {
                         name: "Immortal",
                         baseChance: "500Sp",
                         type: "Basic",
                         cap: "468"
                     },
-                    
+
                     {
                         name: "Shadow",
                         baseChance: "2.5Sx",
                         type: "Noobinial"
                     },
-                    
+
                     {
                         name: "Phantom",
                         baseChance: "2.5Oc",
                         type: "Noobinial"
                     },
-                    
+
                     {
                         name: "Atomic",
                         baseChance: "300QdDe",
                         type: "Noobinial"
                     },
-                    
+
                     {
                         name: "Chronos Core",
                         baseChance: "3.5QnDe",
@@ -404,94 +404,94 @@ RS.RuneDatabase = [
                         type: "Basic",
                         cap: "1.01"
                     },
-                    
+
                     {
                         name: "Protocol",
                         baseChance: "100Qd",
                         type: "Basic",
                         cap: "50.1"
                     },
-                    
+
                     {
                         name: "Cypher",
                         baseChance: "10Sx",
                         type: "Basic",
                         cap: "158"
                     },
-                    
+
                     {
                         name: "Expliot",
                         baseChance: "1000Sp",
                         type: "Basic",
                         cap: "501"
                     },
-                    
+
                     {
                         name: "Kernel",
                         baseChance: "1No",
                         type: "Basic",
                         cap: "1K"
                     },
-                    
+
                     {
                         name: "Root",
                         baseChance: "1De",
                         type: "Basic",
                         cap: "2K"
                     },
-                    
+
                     {
                         name: "Backdoor",
                         baseChance: "1UDe",
                         type: "Basic",
                         cap: "3.98k"
                     },
-                    
+
                     {
                         name: "Rootkit",
                         baseChance: "1Oc",
                         type: "Noobinial"
                     },
-                    
+
                     {
                         name: "Masterkey",
                         baseChance: "20Oc",
                         type: "Noobinial"
                     },
-                    
+
                     {
                         name: "Stuxnet",
                         baseChance: "52.4No",
                         type: "Noobinial"
                     },
-                    
+
                     {
                         name: "Glitched",
                         baseChance: "50Vt",
                         type: "Basic",
                         cap: "2.95m"
                     },
-                    
+
                     {
                         name: "Firewall",
                         baseChance: "20TVt",
                         type: "Basic",
                         cap: "21.4m"
                     },
-                    
+
                     {
                         name: "Connor Hacked It",
                         baseChance: "75SxVt",
                         type: "Basic",
                         cap: "194m"
                     },
-                    
+
                     {
                         name: "Anti-Cheat",
                         baseChance: "2OcVt",
                         type: "Basic"
                     },
-                    
+
                     {
                         name: "Unstoppable Virus",
                         baseChance: "1DVt",
@@ -515,73 +515,73 @@ RS.RuneDatabase = [
                         type: "Basic",
                         cap: "1.01"
                     },
-                    
+
                     {
                         name: "Security",
                         baseChance: "1NoVt",
                         type: "Basic"
                     },
-                    
+
                     {
                         name: "WLAN",
                         baseChance: "100QnTg",
                         type: "Basic"
                     },
-                    
+
                     {
                         name: "Cryptography",
                         baseChance: "10Dqg",
                         type: "Basic"
                     },
-                    
+
                     {
                         name: "Encryption",
                         baseChance: "1Noqg",
                         type: "Basic"
                     },
-                    
+
                     {
                         name: "Decryption",
                         baseChance: "10QnQg",
                         type: "Basic"
                     },
-                    
+
                     {
                         name: "Ceasar",
                         baseChance: "1.5SpQg",
                         type: "Basic"
                     },
-                    
+
                     {
                         name: "Affine",
                         baseChance: "10SpQg",
                         type: "Basic"
                     },
-                    
+
                     {
                         name: "Hill",
                         baseChance: "75SpQg",
                         type: "Basic"
                     },
-                    
+
                     {
                         name: "Brute Force",
                         baseChance: "5QnTg",
                         type: "Noobinial"
                     },
-                    
+
                     {
                         name: "DDOS Attack",
                         baseChance: "20QnTg",
                         type: "Noobinial"
                     },
-                    
+
                     {
                         name: "SQL Injection",
                         baseChance: "100QnTg",
                         type: "Noobinial"
                     },
-                    
+
                     {
                         name: "Unstoppable Hacker",
                         baseChance: "500QnTg",
@@ -605,74 +605,74 @@ RS.RuneDatabase = [
                         type: "Basic",
                         cap: "1.01"
                     },
-                    
+
                     {
                         name: "Limitless",
                         baseChance: "1QdVt",
                         type: "Basic",
                         cap: "31.6m"
                     },
-                    
+
                     {
                         name: "Incomparable",
                         baseChance: "1SpVt",
                         type: "Basic"
                     },
-                    
+
                     {
                         name: "Unfathomable",
                         baseChance: "1000NoVt",
                         type: "Basic"
                     },
-                    
+
                     {
                         name: "Unmatched",
                         baseChance: "1TTg",
                         type: "Basic"
                     },
-                    
+
                     {
                         name: "Unbelievable",
                         baseChance: "1SxTg",
                         type: "Basic"
                     },
-                    
+
                     {
                         name: "Untouchable",
                         baseChance: "1NoTg",
                         type: "Basic"
                     },
-                    
+
                     {
                         name: "Unstoppable",
                         baseChance: "1Dqg",
                         type: "Basic"
                     },
-                    
+
                     {
                         name: "Unrivaled",
                         baseChance: "1Qnqg",
                         type: "Basic"
                     },
-                    
+
                     {
                         name: "Unconquerable",
                         baseChance: "500Spqg",
                         type: "Basic"
                     },
-                    
+
                     {
                         name: "Unforgettable",
                         baseChance: "500Qg",
                         type: "Basic"
                     },
-                    
+
                     {
                         name: "Otherworldly",
                         baseChance: "1UTg",
                         type: "Noobinial"
                     },
-                    
+
                     {
                         name: "Cosmic Origin",
                         baseChance: "10QdTg",
@@ -974,7 +974,7 @@ RS.RuneDatabase = [
 
                     {
                         name: "Snowflake",
-                        baseChance: "10OcVt",
+                        baseChance: "1OcVt",
                         type: "Basic"
                     },
 
@@ -1016,7 +1016,7 @@ RS.RuneDatabase = [
 
                     {
                         name: "Frozen Water",
-                        baseChance: "100OcQg",
+                        baseChance: "10OcQg",
                         type: "Basic"
                     },
 
@@ -1127,7 +1127,6 @@ RS.RuneDatabase = [
                     amount: "82.8K"
                 },
 
-
                 drops: [
 
                     {
@@ -1223,75 +1222,75 @@ RS.RuneDatabase = [
                         type: "Basic",
                         cap: "1.01"
                     },
-                    
+
                     {
                         name: "Parched",
                         baseChance: "43.5M",
                         type: "Basic",
                         cap: "10"
                     },
-                    
+
                     {
                         name: "Cactus",
                         baseChance: "6.9B",
                         type: "Basic",
                         cap: "10"
                     },
-                    
+
                     {
                         name: "Scorch",
                         baseChance: "3.65T",
                         type: "Basic",
                         cap: "18"
                     },
-                    
+
                     {
                         name: "Spark",
                         baseChance: "44.6Sx",
                         type: "Basic",
                         cap: "184"
                     },
-                    
+
                     {
                         name: "Flare",
                         baseChance: "4.34Oc",
                         type: "Basic",
                         cap: "581"
                     },
-                    
+
                     {
                         name: "Desert Jewel",
                         baseChance: "7.52UDe",
                         type: "Basic",
                         cap: "4.87k"
                     },
-                    
+
                     {
                         name: "Solar Titan",
                         baseChance: "2.67QdDe",
                         type: "Basic",
                         cap: "34.9k"
                     },
-                    
+
                     {
                         name: "Immortal Sun",
                         baseChance: "3.94SpDe",
                         type: "Basic",
                         cap: "288k"
                     },
-                    
+
                     {
                         name: "Pharaoh",
                         baseChance: "200NoDe",
                         type: "Noobinial",
                     },
-                    
+
                     {
                         name: "Horus",
                         baseChance: "1.5Vt",
                         type: "Noobinial",
                     },
-                    
+
                     {
                         name: "Secrets of Egypt",
                         baseChance: "300Vt",
@@ -1302,7 +1301,7 @@ RS.RuneDatabase = [
 
             {
                 name: "Sunstorm Prism",
-                
+
                 cost: {
                     currency: "Prism",
                     amount: "4.13"
@@ -1381,7 +1380,7 @@ RS.RuneDatabase = [
 
             {
                 name: "Mini Noobinial",
-                
+
                 cost: {
                     currency: "Sand",
                     amount: "827.99Vt"
@@ -1461,7 +1460,6 @@ RS.RuneDatabase = [
                     amount: "82.8"
                 },
 
-
                 drops: [
                     {
                         name: "Moonlight",
@@ -1472,7 +1470,7 @@ RS.RuneDatabase = [
 
                     {
                         name: "Sunlight",
-                        baseChance: "500DDe",
+                        baseChance: "500De",
                         type: "Basic",
                         cap: "3.71k"
                     },
@@ -1553,7 +1551,6 @@ RS.RuneDatabase = [
                     amount: "4.13M"
                 },
 
-
                 drops: [
                     {
                         name: "Asteroid",
@@ -1568,59 +1565,59 @@ RS.RuneDatabase = [
                         type: "Basic",
                         cap: "6.57k"
                     },
-                    
+
                     {
                         name: "Satellite",
                         baseChance: "3QdDe",
                         type: "Basic",
                         cap: "35.29k"
                     },
-                    
+
                     {
                         name: "Orbit",
                         baseChance: "700SxDe",
                         type: "Basic",
                         cap: "242k"
                     },
-                    
+
                     {
                         name: "Cluster",
                         baseChance: "17.5NoDe",
                         type: "Basic",
                         cap: "1.33m"
                     },
-                    
+
                     {
                         name: "Quasar",
                         baseChance: "525QdVt",
                         type: "Basic",
                         cap: "59.2m"
                     },
-                    
+
                     {
                         name: "Pulsar",
                         baseChance: "250DTg",
                         type: "Basic"
                     },
-                    
+
                     {
                         name: "Black Hole",
                         baseChance: "10TTg",
                         type: "Basic"
                     },
-                    
+
                     {
                         name: "Magnetar",
                         baseChance: "3.75TVt",
                         type: "Noobinial"
                     },
-                    
+
                     {
                         name: "Event Horizon",
                         baseChance: "25TVt",
                         type: "Noobinial"
                     },
-                    
+
                     {
                         name: "Elemental Creation",
                         baseChance: "35QnVt",
@@ -1637,7 +1634,6 @@ RS.RuneDatabase = [
                     currency: "Yang",
                     amount: "25Qd"
                 },
-
 
                 drops: [
                     {
@@ -1713,7 +1709,6 @@ RS.RuneDatabase = [
                     currency: "Yin",
                     amount: "25Qd"
                 },
-
 
                 drops: [
                     {
@@ -1802,75 +1797,75 @@ RS.RuneDatabase = [
                         type: "Basic",
                         cap: "1.01"
                     },
-                    
+
                     {
                         name: "Bubbles",
                         baseChance: "10B",
                         type: "Basic",
                         cap: "10"
                     },
-                    
+
                     {
                         name: "Pond",
                         baseChance: "10Qd",
                         type: "Basic",
                         cap: "39.79"
                     },
-                    
+
                     {
                         name: "Lake",
                         baseChance: "10Sx",
                         type: "Basic",
                         cap: "158"
                     },
-                    
+
                     {
                         name: "River",
                         baseChance: "1No",
                         type: "Basic",
                         cap: "1k"
                     },
-                    
+
                     {
                         name: "Pool",
                         baseChance: "10DDe",
                         type: "Basic",
                         cap: "10k"
                     },
-                    
+
                     {
                         name: "Sea",
                         baseChance: "10SxDe",
                         type: "Basic",
                         cap: "158k"
                     },
-                    
+
                     {
                         name: "Ocean",
                         baseChance: "100NoDe",
                         type: "Basic",
                         cap: "1.58m"
                     },
-                    
+
                     {
                         name: "Deep Sea",
                         baseChance: "10UVt",
                         type: "Basic",
                         cap: "5.01m"
                     },
-                    
+
                     {
                         name: "Tidal Wave",
                         baseChance: "3.33OcVt",
                         type: "Noobinial"
                     },
-                    
+
                     {
                         name: "Tsunami",
                         baseChance: "3.33NoVt",
                         type: "Noobinial"
                     },
-                    
+
                     {
                         name: "Infinite Flood",
                         baseChance: "200NoVt",
@@ -1991,68 +1986,68 @@ RS.RuneDatabase = [
                         type: "Basic",
                         cap: "900"
                     },
-                    
+
                     {
                         name: "Atlantic",
                         baseChance: "3.25No",
                         type: "Basic",
                         cap: "1.12k"
                     },
-                    
+
                     {
                         name: "Take a Shower",
                         baseChance: "35No",
                         type: "Basic",
                         cap: ""
                     },
-                    
+
                     {
                         name: "Low Tide",
                         baseChance: "444No",
                         type: "Basic",
                         cap: ""
                     },
-                    
+
                     {
                         name: "Underwater Crystal",
                         baseChance: "5De",
                         type: "Basic",
                         cap: ""
                     },
-                    
+
                     {
                         name: "Oceanic Wonder",
                         baseChance: "35De",
                         type: "Basic",
                         cap: ""
                     },
-                    
+
                     {
                         name: "Submerged",
                         baseChance: "500De",
                         type: "Basic",
                         cap: ""
                     },
-                    
+
                     {
                         name: "Water Elemental",
                         baseChance: "1.25TDe",
                         type: "Basic",
                         cap: ""
                     },
-                    
+
                     {
                         name: "Whirlpool",
                         baseChance: "2Sx",
                         type: "Noobinial"
                     },
-                    
+
                     {
                         name: "Prismatic Water",
                         baseChance: "10Sx",
                         type: "Noobinial"
                     },
-                    
+
                     {
                         name: "Prismatic Ocean",
                         baseChance: "40Sx",
@@ -2075,56 +2070,56 @@ RS.RuneDatabase = [
                         type: "Basic",
                         cap: "1.01"
                     },
-                    
+
                     {
                         name: "Very Pro",
                         baseChance: "200OcDe",
                         type: "Basic",
                         cap: "851k"
                     },
-                    
+
                     {
                         name: "Insanely Pro",
                         baseChance: "200OcVt",
                         type: "Basic",
                         cap: ""
                     },
-                    
+
                     {
                         name: "Dedicated Pro",
                         baseChance: "200OcTg",
                         type: "Basic",
                         cap: ""
                     },
-                    
+
                     {
                         name: "Awakened Pro",
                         baseChance: "50Ocqg",
                         type: "Basic",
                         cap: ""
                     },
-                    
+
                     {
                         name: "One of the Best",
                         baseChance: "200Qg",
                         type: "Basic",
                         cap: ""
                     },
-                    
+
                     {
                         name: "The Best",
                         baseChance: "4UQg",
                         type: "Basic",
                         cap: ""
                     },
-                    
+
                     {
                         name: "Infinite Skill",
                         baseChance: "690SxQg",
                         type: "Basic",
                         cap: ""
                     },
-                    
+
                     {
                         name: "The Absolute Best",
                         baseChance: "200Tsg",
@@ -2792,7 +2787,7 @@ RS.RuneDatabase = [
 
     {
         name: "Events",
-        clones: false, // event runes have no clone mechanic
+        clones: false,
         openingRunes: [
             {
                 name: "Football",
@@ -2885,9 +2880,9 @@ RS.RuneDatabase = [
 
             {
                 name: "Spooky",
-                
+
                 track: "Halloween",
-                
+
                 cost: {
                     currency: "SpookyOof",
                     amount: "8.27M",
@@ -3306,9 +3301,6 @@ RS.RuneDatabase = [
 
 ];
 
-// A realm can set `clones: false` to turn the clone mechanic off for all of
-// its opening runes (see engine/clones.js). Stamp it onto each rune so the
-// engine only needs the rune object it is already given.
 RS.RuneDatabase.forEach(function (realm) {
     if (realm.clones === false) {
         realm.openingRunes.forEach(function (rune) {

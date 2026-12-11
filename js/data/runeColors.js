@@ -1,25 +1,10 @@
-/*
- * runeColors.js — custom per-rune colors that override the generic
- * rarity-band gradient in rarityColor.js. Keyed by exact drop name.
- *
- * These are hand-matched to the actual in-game "Rune Content" screens
- * so the calculator's colors look the same as the real game, rather
- * than falling back to the generic common->secret gradient.
- *
- * A value can be either:
- *   - a plain hex string, for a solid color, or
- *   - an array of 2+ hex strings, for a top-to-bottom (vertical) gradient,
- *     rendered with a real background-clip:text gradient (transparent
- *     background outside the letters — no colored box behind the text).
- *
- * Realm 1 only for now — extend RS.RuneColors as more realms are matched.
- */
+// Custom per-rune colors, hand-matched to the game's "Rune Content" screens.
+// A value is a hex string (solid) or an array of hex strings (vertical gradient).
 (function () {
     window.RS = window.RS || {};
 
     RS.RuneColors = {
 
-        // ---- Realm 1: Basic ----
         "Rookie":         ["#858585"],
         "Learner":        ["#31d845"],
         "Trained":        ["#3190d8"],
@@ -34,7 +19,6 @@
         "Atomic":         ["#417cc8", "#49ca5f", "#c541c8"],
         "Chronos Core":   ["#ff690a", "#fff00a", "#3cfe13"],
 
-        // ---- Realm 1: Super ----
         "Initiate":       ["#3acf5f"],
         "Adept":          ["#cfae3a"],
         "Veteran":        ["#a73acf"],
@@ -49,7 +33,6 @@
         "Primordial":     ["#a8a8a8", "#636ad4", "#41c89b", "#41c86a", "#4ac841"],
         "Oblivion Sigil": ["#ffb74b", "#ff470a", "#ffb74b", "#ff470a", "#ffb74b"],
 
-        // ---- Realm 1: Advanced ----
         "Little":            ["#ff6fff"],
         "Lesser":            ["#4c31d0"],
         "Standard":          ["#8e9cff"],
@@ -65,7 +48,6 @@
         "Seraphim's Tear":   ["#ff36d0", "#ff8bff", "#ff36d0"],
         "Aetherion":         ["#6333ff", "#c92dff", "#6333ff"],
 
-        // ---- Realm 1: Cosmic Prism ----
         "Luscent":        ["#009eff", "#8b94ff"],
         "Chroma":         ["#f3003d", "#1874ff"],
         "Fractal":        ["#e8a82b", "#6fcdf9"],
@@ -77,7 +59,6 @@
         "Godshard":       ["#facf9b", "#ff92ac", "#fbcb88"],
         "Ultimate Shard": ["#ff1eff", "#6666ff", "#ffa92b"],
 
-        // ---- Realm 1: Hacker ----
         "Script":              ["#e0dfd0"],
         "Protocol":            ["#00ff00"],
         "Cypher":              ["#00c0f5"],
@@ -94,7 +75,6 @@
         "Anti-Cheat":          ["#00f0ff", "#00a8a0"],
         "Unstoppable Virus":   ["#00ff44", "#006622"],
 
-        // ---- Realm 1: Pro Hacker ----
         "Network":        ["#80d8f8"],
         "Security":       ["#f89800"],
         "WLAN":           ["#00d8a0"],
@@ -109,7 +89,6 @@
         "SQL Injection":      ["#f800a8", "#d000b0"],
         "Unstoppable Hacker": ["#007800", "#005800"],
 
-        // ---- Realm 1: Awakend ----
         "Potential":     ["#dfbe30"],
         "Limitless":     ["#f2407d", "#f30031"],
         "Incomparable":  ["#25c2f8"],
@@ -124,7 +103,6 @@
         "Otherworldly":  ["#a1c5dc", "#e9ce97", "#a1c5dc"],
         "Cosmic Origin": ["#0a00e0", "#4a00dd", "#0a00e0"],
 
-        // ---- Realm 2: Snowy ----
         "Snow":           ["#ffefff"],
         "Frost":          ["#41ffff"],
         "Ice":            ["#00d6ff"],
@@ -138,7 +116,6 @@
         "Icebound":       ["#00e2ff", "#003bff"],
         "Everfrost":      ["#00e7ff", "#00b2c8", "#00e7ff"],
 
-        // ---- Realm 2: Deepcore ----
         "Dust":           ["#d5c6ab"],
         "Pebble":         ["#b39dc2"],
         "Hollow":         ["#fdf000"],
@@ -152,7 +129,6 @@
         "Cave Guardian":  ["#ffff00", "#ffbf00", "#ff8400", "#ff3800", "#ffa400", "#ffff00"],
         "Deep Spirit":    ["#ff00ff", "#d500ff", "#ff00ff", "#ff008f"],
 
-        // ---- Realm 2: Shard ----
         "Air Shard":        ["#dadeef"],
         "Water Shard":      ["#00b5ff"],
         "Earth Shard":      ["#b24500"],
@@ -166,7 +142,6 @@
         "Elemental Shard":  ["#ff0002", "#ff0002", "#7beae6", "#00b329"],
         "Dragon Shard":     ["#ff5800", "#fdb400", "#ff5800", "#fdb400", "#ff5800", "#fdb400"],
 
-        // ---- Realm 2: Winter ----
         "Icey":           ["#c0b0d8", "#b0a8d8", "#98a0d0", "#7898c8"],
         "Snowflake":      ["#98e0f8", "#68e0f8", "#50e0f8"],
         "Cold":           ["#00c8f8", "#00e0f8", "#00e8f8"],
@@ -177,7 +152,6 @@
         "Ice Age":        ["#00a0e8", "#00e8f8", "#00d0f8"],
         "Frozen Water":   ["#98d8f8", "#10c0f8", "#00b8f8", "#60c8f8"],
 
-        // ---- Realm 3: Dunes ----
         "Marrow":            ["#bf73c9"],
         "Femur":             ["#b54f4f"],
         "Skull":             ["#6f4f39"],
@@ -190,7 +164,6 @@
         "Anubis":            ["#9562f3", "#4f00dc", "#9562f3"],
         "Ancient Fragment":  ["#dc5600", "#f0b247", "#dc5600"],
 
-        // ---- Realm 3: Sunfire ----
         "Ashen":             ["#6f4ede"],
         "Parched":           ["#fbd534"],
         "Cactus":            ["#00ceaa"],
@@ -204,7 +177,6 @@
         "Horus":             ["#ff00ff", "#5300a9", "#ff00ff", "#5300a9"],
         "Secrets Of Egypt":  ["#744900", "#efc500", "#744900"],
 
-        // ---- Realm 3: Sunstorm Prism ----
         "Cinderfall":   ["#cd3500"],
         "Shadowflare":  ["#8500ff", "#9b05ff"],
         "Dawnshard":    ["#00e5ff"],
@@ -216,7 +188,6 @@
         "Eternis":      ["#ff0000"],
         "Omnira":       ["#3c3300", "#3c3300", "#f4d900", "#f4d900", "#3c3300", "#3c3300"],
 
-        // ---- Realm 3: Mini Noobinial ----
         "Mini Noob":                 ["#00f020"],
         "Noob":                      ["#0030f0"],
         "Big Noob":                  ["#ffff00"],
@@ -227,7 +198,6 @@
         "The Ultimate Noob":         ["#6b5a2e", "#00409f"],
         "The Worst":                 ["#a8a000", "#e8d038", "#70a0d8", "#f0d820", "#d0c800"],
 
-        // ---- Realm 4: Starlight ----
         "Moonlight":            ["#7f64cf", "#9c7fe6"],
         "Sunlight":             ["#ffd100", "#ffe600"],
         "Invasion":             ["#ff0000"],
@@ -241,7 +211,6 @@
         "Galactic Chaos":       ["#0000d7", "#0000d7", "#6300ba", "#0000d7", "#0000d7"], 
         "Chaotic Destruction":  ["#b60000", "#b60000", "#ff0000", "#ff0000", "#ff0000", "#b60000", "#b60000"],
 
-        // ---- Realm 4: Cosma ----
         "Asteroid":            ["#6377ca"],
         "Comet":               ["#55f0ff"],
         "Satellite":           ["#1bcaff"],
@@ -254,7 +223,6 @@
         "Event Horizon":       ["#ffe2ae", "#ffe2ae", "#d1e5ff", "#ffe2ae", "#ffe2ae"],
         "Elemental Creation":  ["#c5ed00", "#c5ed00", "#ffe700", "#c5ed00", "#c5ed00"],
 
-        // // ---- Realm 4: Light ----
         "White":              ["#efdce6"],
         "Divine Light":       ["#f6e5e3", "#f2e5c7"],
         "Daylight":           ["#ffef00"],
@@ -266,7 +234,6 @@
         "Light Genesis":      ["#ff6600", "#ffeb00", "#ff6600", "#ffeb00", "#ff6600"],
         "Ultimate Light":     ["#736b70", "#736b70", "#f2dfea", "#736b70", "#736b70"],
 
-        // ---- Realm 4: Dark ----
         "Black":              ["#181618", "#464145"],
         "Infinite Darkness":  ["#08080a", "#403b3e"],
         "Midnight":           ["#260057", "#52009f"],
@@ -278,7 +245,6 @@
         "Dark Genesis":       ["#3c00cd", "#b200c6", "#3c00cd", "#b200c6", "#3c00cd", "#b200c6"],
         "Ultimate Darkness":  ["#272426", "#272426", "#272426", "#4a4447", "#272426", "#272426", "#272426"],
 
-        // ---- Realm 5: Underwater ----
         "Water":          ["#00ffff"],
         "Bubbles":        ["#d2c7ff", "#d891ff"],
         "Pond":           ["#9bffff"],
@@ -292,7 +258,6 @@
         "Tsunami":        ["#0000cc"],
         "Infinite Flood": ["#4a7eff", "#180dff", "#180dff", "#180dff", "#4a7eff"],
 
-        // ---- Realm 5: Atlantis ----
         "Underwater":           ["#00f8ff"],
         "Ancient City":         ["#2c57cf", "#5585fd"],
         "Mermaid":              ["#8feec9", "#add1ff"],
@@ -306,7 +271,6 @@
         "Poseidon":             ["#00ffff", "#00ffe2", "#00ffff"],
         "Lord of Atlantis":     ["#0093ff", "#151dff", "#5b02ff"],
 
-        // ---- Realm 5: Aquatic Prism ----
         "Water Molecule":     ["#00ffff"],
         "Aqua":               ["#00ffff"],
         "Atlantic":           ["#00ffff"],
@@ -320,7 +284,6 @@
         "Prismatic Water":    ["#ffffff"],
         "Prismatic Ocean":    ["#0d24ff", "#00ffff"],
 
-        // ---- Realm 5: Mini Non Noobinial ----
         "Pro":             ["#ff0000"],
         "Very Pro":        ["#a00010"],
         "Insanely Pro":    ["#800030"],
@@ -331,7 +294,6 @@
         "Infinite Skill":  ["#d0f0a0", "#a8ff30"],
         "The Absolute Best": ["#609028", "#386018", "#284810", "#507820", "#50c848"],
 
-        // ---- Realm 6: Ares ----
         "Warrior":              ["#fdb412", "#ffcd6e"],
         "Clash":                ["#ffe500"],
         "Bloodshed":            ["#ff0000"],
@@ -345,7 +307,6 @@
         "Wrath Eternal":        ["#9d4217", "#a67a21", "#9a2014"],
         "Wrath Immortal":       ["#ffcac3", "#ffe4f4", "#ffc0b4"],
 
-        // ---- Realm 6: Apollo ----
         "Whisper":              ["#f6e1ff"],
         "Glow":                 ["#ffee00"],
         "Lyric":                ["#00f5ff"],
@@ -359,7 +320,6 @@
         "Beyond The Galaxy":    ["#ff6c00", "#ff0001"],
         "Beyond The Multiverse":["#b358a9", "#ffe425", "#ae4fae"],
 
-        // ---- Realm 6: Zeus ----
         "Bolt":                 ["#ffe400"],
         "Cloud":                ["#67f7ff", "#c3f1ff"],
         "Storm":                ["#b7e3ec", "#fccd97"],
@@ -373,7 +333,6 @@
         "Eternal Thunder":      ["#ffe183", "#ff922a", "#ffe48b"],
         "Godlike Lightning":    ["#dd0900", "#ff3a00", "#e10a00"],
 
-        // ---- Realm 6: Colloseum ----
         "Strength":             ["#ff0000"],
         "Health":               ["#14d200"],
         "Mobility":             ["#d8c400"],
@@ -386,7 +345,6 @@
         "Powerful Duelist":     ["#9e86ff", "#2b24ff", "#957eff"],
         "Powerful Champion":    ["#73acfc", "#2ac0fa", "#aa9fff"],
 
-        // ---- Realm 7: Sakura ----
         "Bud":              ["#d8f2c4"],
         "Blossom":          ["#ffb0e8"],
         "Petal":            ["#ff86e6"],
@@ -399,7 +357,6 @@
         "Divine Petals":    ["#ffe6f6", "#ffa6e0"],
         "Untouchable Sakura":   ["#ff9ad6", "#ffd49a", "#ff6ac8"],
 
-        // ---- Realm 7: Torii ----
         "Gate":                 ["#ff5a3c", "#ff2a1a"],
         "Shrine":               ["#ff9a72", "#ff6a50"],
         "Lantern":              ["#ffd27a", "#ffb04a"],
@@ -412,7 +369,6 @@
         "The True Path":        ["#12b8d8", "#2a9af0"],
         "Divine Gates":         ["#ffd0a0", "#ff9a5c", "#ffb04a"],
 
-        // ---- Realm 7: Bushido ----
         "Honor":                ["#e8e0ff"],
         "Discipline":           ["#7a8cff"],
         "Courage":              ["#ffa070"],
@@ -425,7 +381,6 @@
         "Eternal Style":        ["#e040ff", "#ff5af0"],
         "Ultimate Weapons":     ["#ff9a5c", "#ff6ab4", "#ffc890"],
 
-        // ---- Realm 7: Oni ----
         "Horn":                 ["#ff7a7a", "#ff9a9a"],
         "Club":                 ["#f09060", "#ffb088"],
         "Mask":                 ["#ffd0d8", "#fff0f2"],
@@ -438,7 +393,6 @@
         "Oni of Doom":          ["#00ffb0", "#00d890"],
         "Oni Supreme":          ["#00ffb0", "#12d8a0", "#00c890"],
 
-        // ---- Realm 2: Lumber Jack ----
         "Tree":                 ["#4cd137", "#2fb52a"],
         "Sap":                  ["#ffb020", "#ff8a00"],
         "Log":                  ["#d4470f", "#b83a0a"],
@@ -451,7 +405,6 @@
         "Deepwood":             ["#2e3d1c", "#1f2c12"],
         "Legends of the Woods": ["#3de03a", "#ff8c1a"],
 
-        // ---- Event: Football ----
         "Scuff":         ["#debdd4"],
         "Fade":          ["#cd752d"],
         "Stitch":        ["#ff465d"],
@@ -465,7 +418,6 @@
         "Victory":       ["#4ea200", "#f98e00", "#f81a1d", "#f81a1d"],
         "Iconic":        ["#0022a6", "#0084fd", "#0022a6"],
 
-        // ---- Event: Halloween (Spooky) ----
         "Creepy":        ["#b9e6ff"],
         "Haunted":       ["#f2e04a"],
         "Ghastly":       ["#00b8ff"],
@@ -480,7 +432,6 @@
         "Necromancer":   ["#0a2c12", "#50049b", "#05320a"],
         "Banshee":       ["#5a18a8", "#1f6a2c", "#5a18a8"],
 
-        // ---- Event: Halloween (Pumpkin) ----
         "Nightfall":     ["#3a3f8f"],
         "Black Cat":     ["#2b2b2b"],
         "Raven":         ["#9b1cff"],
@@ -495,7 +446,6 @@
         "Ghost Rider":   ["#ff3544", "#ff0000", "#ff3544"],
         "Headless Horseman": ["#ff4050", "#f80000", "#ff4050"],
 
-        // ---- Event: Halloween (Witch) ----
         "Broomstick":    ["#ff4a0a"],
         "Cauldron":      ["#5a54c0"],
         "Hex Dust":      ["#e8762a"],
@@ -509,7 +459,6 @@
         "Witchbane":     ["#e000ee", "#b800d0"],
         "Eldritch":      ["#10c4a0", "#0a7a38"],
 
-        // ---- Event: Thanksgiving (Thanksgiving) ----
         "Harvest":       ["#ffa200", "#ff7a00", "#ffa200"],
         "Cranberry":     ["#ff0a2a"],
         "Cornucopia":    ["#ffe3b0"],
@@ -517,7 +466,6 @@
         "Pilgrim":       ["#e600ff"],
         "Maple":         ["#ff5a10", "#ff3a00", "#ff5a10"],
 
-        // ---- Event: Thanksgiving (Turkey) ----
         "Gobbler":       ["#a8d8ff"],
         "Drumstick":     ["#ecd85a"],
         "Wishbone":      ["#12b8ff"],

@@ -1,14 +1,3 @@
-/*
- * playerInputs.js — manage Bulk, Speed, and Luck input fields.
- *
- * Bulk, Speed, and Luck aren't single values — there's a separate
- * normal/event/prism track for each (see appState.js), matching the game's
- * own naming (one track per event rune, named after it, plus
- * "p.bulk"/"p.speed"/"p.luck" for prism). Which track the inputs read from and write to switches
- * automatically based on the selected opening rune, and each field's label
- * renames itself to match (e.g. "Rune Bulk" -> "Football Rune Bulk") so it's always clear
- * which value you're editing.
- */
 (function () {
     window.RS = window.RS || {};
 
@@ -43,10 +32,6 @@
         PlayerInputs.sync();
     };
 
-    // Refreshes the Bulk/Speed/Luck fields (and their labels) to whichever
-    // track is currently active (normal/event/prism). Called on every state
-    // change so switching opening runes swaps the displayed numbers and
-    // labels automatically, without ever losing the other tracks' values.
     PlayerInputs.sync = function () {
         var bulkEl = document.getElementById("bulkInput");
         var speedEl = document.getElementById("speedInput");
@@ -60,7 +45,6 @@
         var category = RS.AppState.currentRuneCategory();
         var labels = LABELS[category];
         if (category === "event") {
-            // Label after the event rune's name: "Football Rune Bulk", "Halloween Rune Bulk"...
             var evName = RS.AppState.currentTrackName();
             labels = {
                 bulk: evName + " Rune Bulk",
@@ -69,9 +53,6 @@
             };
         }
 
-        // Only touch .value if it actually needs to change, so we don't
-        // fight the caret position while the player is mid-edit in the
-        // still-active field.
         setIfChanged(bulkEl, state[RS.AppState.activeBulkKey()]);
         setIfChanged(speedEl, state[RS.AppState.activeSpeedKey()]);
         setIfChanged(luckEl, state[RS.AppState.activeLuckKey()]);

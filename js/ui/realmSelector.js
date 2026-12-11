@@ -1,6 +1,3 @@
-/*
- * realmSelector.js — populate and manage the Realm <select>.
- */
 (function () {
     window.RS = window.RS || {};
 

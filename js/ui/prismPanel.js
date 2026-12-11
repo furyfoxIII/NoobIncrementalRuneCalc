@@ -1,14 +1,3 @@
-/*
- * prismPanel.js — Prism tab UI: the global Prism-income settings (shared by
- * both calculators below), the "how much Prism in X time" calculator, and
- * the "how long can I keep opening capsules for" calculator.
- *
- * Pattern: each input's own event listener is the only thing that ever
- * calls AppState.set (committing exactly the field the player just edited).
- * Every render function below is a pure read of the current state, safe to
- * call as often as needed -- including from AppState.onChange in main.js --
- * without looping back into another AppState.set.
- */
 (function () {
     window.RS = window.RS || {};
 
@@ -28,8 +17,6 @@
             RS.AppState.set({ "prism.bulk": e.target.value });
         });
         byId("prismBulkInput").addEventListener("blur", function (e) {
-            // Snap out-of-range values back into [1, PRISM_BULK_MAX] once the
-            // player finishes typing, without fighting them mid-keystroke.
             var clamped = String(RS.Prism.clampBulk(e.target.value));
             if (clamped !== e.target.value) RS.AppState.set({ "prism.bulk": clamped });
         });
@@ -56,10 +43,6 @@
         PrismPanel.sync();
     };
 
-    // Refreshes every input's displayed value to match AppState, then
-    // re-renders the live rate display and both calculators. Called once at
-    // startup and on every AppState change (realm switch, other tab's
-    // edits, etc.) so the Prism tab is always current whenever it's shown.
     PrismPanel.sync = function () {
         var state = RS.AppState.get();
 
@@ -105,11 +88,6 @@
             row("Prism / sec (spent)", RS.Numbers.format(consumptionPerSecond));
     };
 
-    // ---- Calculator 1: Prism over time, either direction -----------------
-    // Forward mode: type a timeframe (free-text, e.g. "2h50min") -> see
-    // how much Prism that earns. Reverse mode: type a target Prism amount
-    // -> see how long it takes to earn.
-
     PrismPanel.updateIncomeDisplay = function () {
         var state = RS.AppState.get();
         var mode = state["prism.overTimeMode"] || "forward";
@@ -125,7 +103,7 @@
             timeframeInput.classList.toggle("input-invalid", !valid && state["prism.timeframeText"] !== "");
 
             if (!valid) {
-                el.innerHTML = row("Prism earned", "—", true);
+                el.innerHTML = row("Prism earned", "-", true);
                 return;
             }
 
@@ -141,8 +119,6 @@
             el.innerHTML = row("Time needed", durationText, true);
         }
     };
-
-    // ---- Calculator 2: how long capsule-opening is sustainable ----------
 
     PrismPanel.updateSustainDisplay = function () {
         var state = RS.AppState.get();
@@ -162,8 +138,6 @@
             row("Duration", durationText, true) +
             row("Capsules opened", capsulesText);
     };
-
-    // ---- helpers ----------------------------------------------------------
 
     function byId(id) { return document.getElementById(id); }
 

@@ -1,17 +1,3 @@
-/*
- * theme.css — design tokens.
- *
- * Direction: a data-dense "arcane instrument panel" — deep navy void,
- * a single luminous cyan accent for anything live/interactive, amber for
- * pity warnings, and violet reserved exclusively for Noobinial (luck-proof)
- * runes so their "immune to luck" status reads instantly across every table.
- */
-
-/*
- * Fonts are bundled locally under css/../fonts/ (Latin subset, WOFF2) so the
- * page renders correctly with no network connection — no Google Fonts
- * @import. Falls back to system fonts if a file is ever missing.
- */
 @font-face {
     font-family: 'Space Grotesk';
     font-style: normal;
@@ -88,30 +74,26 @@
 }
 
 :root {
-    /* Surfaces */
+
     --bg-void: #070a14;
     --bg-deep: #0b1020;
     --bg-panel: #101833;
     --bg-panel-raised: #141d3d;
     --bg-inset: #0c1226;
 
-    /* Borders */
     --border-soft: #202a4d;
     --border-strong: #2c3a68;
 
-    /* Text */
     --text-bright: #eef1fb;
     --text-primary: #c7cfea;
     --text-muted: #7c88b0;
     --text-faint: #4d5680;
 
-    /* Accent — arcane cyan */
     --accent: #45c8ff;
     --accent-soft: rgba(69, 200, 255, 0.12);
     --accent-strong: #7ee0ff;
     --accent-deep: #1b8fd1;
 
-    /* Status */
     --amber: #f5b94d;
     --amber-soft: rgba(245, 185, 77, 0.12);
     --violet: #b18bfc;
@@ -120,12 +102,10 @@
     --teal-soft: rgba(63, 224, 197, 0.12);
     --rose: #ff7a90;
 
-    /* Typography */
     --font-display: 'Space Grotesk', 'Inter', sans-serif;
     --font-body: 'Inter', sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-    /* Radii & shadow */
     --radius-sm: 6px;
     --radius-md: 10px;
     --radius-lg: 16px;

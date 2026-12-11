@@ -1,26 +1,7 @@
-// Rune Simulator — rune leveling data (costs per level).
-//
-// EVERY rune from runes.js is already listed below, grouped by realm and
-// opening rune. To add data, find the rune and fill in its `knownLevels`.
-// A rune only shows up in the Leveling tab's dropdown once it has at least 3
-// costs in `knownLevels` (maxLevel does not matter for that).
-//
-//   knownLevels    costs seen in game, "L1 = 6, L2 = 15, L33 = 1.43k"
-//                (copies needed to go from level L to L+1, clones included;
-//                game suffixes ok, 3+ costs needed to fit the equation)
-//   maxLevel     highest level the rune can reach (a number), or null if unknown.
-//                When set, the Leveling tab refuses a To Level above it.
-//
-// Known costs are always used exactly. The equation cost(L) = a * L^k + c is
-// fitted automatically from them and only fills in the levels that are not
-// known. The rune name must match a drop name in runes.js (a typo shows a
-// warning in the browser console).
 (function () {
     window.RS = window.RS || {};
 
     var data = [
-
-        // ===================== Realm 1 / Basic =====================
 
         {
             name: "Rookie",
@@ -100,9 +81,6 @@
             maxLevel: 3
         },
 
-
-        // ===================== Realm 1 / Super =====================
-
         {
             name: "Initiate",
             knownLevels: "",
@@ -180,9 +158,6 @@
             knownLevels: "",
             maxLevel: 10
         },
-
-
-        // ===================== Realm 1 / Advanced =====================
 
         {
             name: "Little",
@@ -268,9 +243,6 @@
             maxLevel: 4
         },
 
-
-        // ===================== Realm 1 / Cosmic Prism =====================
-
         {
             name: "Luscent",
             knownLevels: "L492 = 28.2T",
@@ -330,9 +302,6 @@
             knownLevels: "",
             maxLevel: 25
         },
-
-
-        // ===================== Realm 1 / Hacker =====================
 
         {
             name: "Script",
@@ -424,9 +393,6 @@
             maxLevel: 40
         },
 
-
-        // ===================== Realm 1 / Pro Hacker =====================
-
         {
             name: "Network",
             knownLevels: "",
@@ -504,9 +470,6 @@
             knownLevels: "L1 = 7, L2 = 15, L5 = 62, L7 = 109, L10 = 203, L22 = 806, L62 = 5.16k, L198 = 42.1k, L525 = 247k, L1273 = 1.23m, L1367 = 1.4m",
             maxLevel: 1500
         },
-
-
-        // ===================== Realm 1 / Awakend =====================
 
         {
             name: "Potential",
@@ -586,9 +549,6 @@
             maxLevel: 10000
         },
 
-
-        // ===================== Realm 2 / Snowy =====================
-
         {
             name: "Snow",
             knownLevels: "",
@@ -660,9 +620,6 @@
             knownLevels: "",
             maxLevel: 10
         },
-
-
-        // ===================== Realm 2 / Deepcore =====================
 
         {
             name: "Dust",
@@ -736,9 +693,6 @@
             maxLevel: 30
         },
 
-
-        // ===================== Realm 2 / Shard =====================
-
         {
             name: "Air Shard",
             knownLevels: "",
@@ -811,9 +765,6 @@
             maxLevel: 50
         },
 
-
-        // ===================== Realm 2 / Winter =====================
-
         {
             name: "Icey",
             knownLevels: "",
@@ -879,9 +830,6 @@
             knownLevels: "L1 = 9, L2 = 23, L3 = 49, L4 = 84, L5 = 130",
             maxLevel: null
         },
-
-
-        // ===================== Realm 2 / Lumber Jack =====================
 
         {
             name: "Tree",
@@ -949,8 +897,6 @@
             maxLevel: null
         },
 
-        // ===================== Realm 3 / Dunes =====================
-
         {
             name: "Marrow",
             knownLevels: "",
@@ -1016,9 +962,6 @@
             knownLevels: "L28 = 8.27k",
             maxLevel: 65
         },
-
-
-        // ===================== Realm 3 / Sunfire =====================
 
         {
             name: "Ashen",
@@ -1092,9 +1035,6 @@
             maxLevel: 60
         },
 
-
-        // ===================== Realm 3 / Sunstorm Prism =====================
-
         {
             name: "Cinderfall",
             knownLevels: "",
@@ -1155,9 +1095,6 @@
             maxLevel: 35
         },
 
-
-        // ===================== Realm 3 / Mini Noobinial =====================
-
         {
             name: "Mini Noob",
             knownLevels: "",
@@ -1211,9 +1148,6 @@
             knownLevels: "L1 = 58, L2 = 582, L4 = 9.44k, L5 = 24.9k, L6 = 55.8k, L7 = 112k, L10 = 573k",
             maxLevel: null
         },
-
-
-        // ===================== Realm 4 / Starlight =====================
 
         {
             name: "Moonlight",
@@ -1287,9 +1221,6 @@
             maxLevel: 200
         },
 
-
-        // ===================== Realm 4 / Cosma =====================
-
         {
             name: "Asteroid",
             knownLevels: "",
@@ -1356,9 +1287,6 @@
             maxLevel: 100
         },
 
-
-        // ===================== Realm 4 / Light =====================
-
         {
             name: "White",
             knownLevels: "",
@@ -1419,9 +1347,6 @@
             maxLevel: 250
         },
 
-
-        // ===================== Realm 4 / Dark =====================
-
         {
             name: "Black",
             knownLevels: "",
@@ -1481,9 +1406,6 @@
             knownLevels: "L1 = 5",
             maxLevel: 200
         },
-
-
-        // ===================== Realm 5 / Underwater =====================
 
         {
             name: "Water",
@@ -1557,9 +1479,6 @@
             maxLevel: 450
         },
 
-
-        // ===================== Realm 5 / Altantis =====================
-
         {
             name: "Underwater",
             knownLevels: "",
@@ -1631,9 +1550,6 @@
             knownLevels: "L13 = 4, L229 = 15",
             maxLevel: 375
         },
-
-
-        // ===================== Realm 5 / Aquatic Prism =====================
 
         {
             name: "Water Molecule",
@@ -1707,9 +1623,6 @@
             maxLevel: 150
         },
 
-
-        // ===================== Realm 5 / Mini Non Noobinial =====================
-
         {
             name: "Pro",
             knownLevels: "",
@@ -1763,9 +1676,6 @@
             knownLevels: "L1 = 101, L3 = 8.81k, L5 = 108k, L6 = 276k, L8 = 1.25m, L11 = 6.89m, L14 = 25.5m",
             maxLevel: null
         },
-
-
-        // ===================== Realm 6 / Ares =====================
 
         {
             name: "Warrior",
@@ -1839,9 +1749,6 @@
             maxLevel: 25000
         },
 
-
-        // ===================== Realm 6 / Apollo =====================
-
         {
             name: "Whisper",
             knownLevels: "",
@@ -1913,9 +1820,6 @@
             knownLevels: "L1014 = 10.5k, L1026 = 10.7k, L1169 = 12.5k, L19627 = 392k",
             maxLevel: 25000
         },
-
-
-        // ===================== Realm 6 / Zeus =====================
 
         {
             name: "Bolt",
@@ -1989,9 +1893,6 @@
             maxLevel: 5000
         },
 
-
-        // ===================== Realm 6 / Colloseum =====================
-
         {
             name: "Strength",
             knownLevels: "",
@@ -2057,9 +1958,6 @@
             knownLevels: "L1 = 6, L2 = 15, L3 = 26, L4 = 40, L6 = 77, L16 = 406, L33 = 1.43k",
             maxLevel: 85
         },
-
-
-        // ===================== Realm 7 / Sakura =====================
 
         {
             name: "Bud",
@@ -2127,9 +2025,6 @@
             maxLevel: 235
         },
 
-
-        // ===================== Realm 7 / Torii =====================
-
         {
             name: "Gate",
             knownLevels: "",
@@ -2196,9 +2091,6 @@
             maxLevel: 230
         },
 
-
-        // ===================== Realm 7 / Bushido =====================
-
         {
             name: "Honor",
             knownLevels: "",
@@ -2262,11 +2154,8 @@
         {
             name: "Ultimate Weapons",
             knownLevels: "L3 = 31, L5 = 72, L6 = 99, L15 = 507, L25 = 1.29k, L162 = 42.5k, L212 = 70.4k",
-            maxLevel: null
+            maxLevel: 225
         },
-
-
-        // ===================== Realm 7 / Oni =====================
 
         {
             name: "Horn",
@@ -2333,9 +2222,6 @@
             knownLevels: "L1 = 7, L3 = 33, L11 = 338, L12 = 396, L16 = 679, L17 = 762, L42 = 4.26k, L66 = 10.19k",
             maxLevel: null
         },
-
-
-        // ===================== Events / Football =====================
 
         {
             name: "Scuff",
@@ -2408,9 +2294,6 @@
             knownLevels: "",
             maxLevel: null
         },
-
-
-        // ===================== Events / Spooky =====================
 
         {
             name: "Creepy",
@@ -2490,9 +2373,6 @@
             maxLevel: null
         },
 
-
-        // ===================== Events / Pumpkin =====================
-
         {
             name: "Nightfall",
             knownLevels: "",
@@ -2571,9 +2451,6 @@
             maxLevel: null
         },
 
-
-        // ===================== Events / Witch =====================
-
         {
             name: "Broomstick",
             knownLevels: "",
@@ -2646,9 +2523,6 @@
             maxLevel: null
         },
 
-
-        // ===================== Events / Thanksgiving =====================
-
         {
             name: "Harvest",
             knownLevels: "",
@@ -2696,9 +2570,6 @@
             knownLevels: "",
             maxLevel: null
         },
-
-
-        // ===================== Events / Turkey =====================
 
         {
             name: "Gobbler",
@@ -2761,10 +2632,6 @@
         },
 
     ];
-
-    // ---- Do not edit below this line ---------------------------------------
-    // Keeps only the runes that have costs entered, and warns about names
-    // that are not a drop in runes.js.
 
     var known = {};
     (RS.RuneDatabase || []).forEach(function (realm) {

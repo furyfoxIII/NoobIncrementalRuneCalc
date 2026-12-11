@@ -1,7 +1,3 @@
-/*
- * openingRuneSelector.js — populate and manage the Opening Rune <select>.
- * Rebuilds its option list whenever the selected Realm changes.
- */
 (function () {
     window.RS = window.RS || {};
 

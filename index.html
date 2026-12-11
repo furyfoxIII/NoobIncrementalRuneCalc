@@ -27,7 +27,6 @@
         </nav>
     </header>
 
-    <!-- RUNE SECTION -->
     <section class="app-section active" id="section-rune">
     <div class="app-body">
 
@@ -61,21 +60,20 @@
 
         <main class="content">
 
-            <!-- OPENING TAB -->
             <section class="tab-panel active" id="tab-opening">
 
                 <div class="opening-grid">
-                    <div class="panel prediction-panel">
-                        <h3 class="panel-title">Prediction</h3>
+                    <div class="panel estimate-panel">
+                        <h3 class="panel-title">Estimate</h3>
                         <p class="panel-sub">How long until I get X copies of a rune, and what will it cost?</p>
 
                         <label class="field-label">Target Rune</label>
-                        <select id="predictRuneSelector" class="input select"></select>
+                        <select id="estimateRuneSelector" class="input select"></select>
 
                         <label class="field-label">Copies Wanted</label>
-                        <input id="predictCopiesInput" class="input" type="text" value="1" />
+                        <input id="estimateCopiesInput" class="input" type="text" value="1" />
 
-                        <button class="btn btn-primary" id="predictBtn">Predict</button>
+                        <button class="btn btn-primary" id="estimateBtn">Estimate</button>
                     </div>
 
                     <div class="opening-info-panel" id="openingInfoPanel"></div>
@@ -89,7 +87,6 @@
 
             </section>
 
-            <!-- LEVELING TAB -->
             <section class="tab-panel" id="tab-leveling">
                 <div class="leveling-grid">
                     <div class="panel leveling-calc-panel">
@@ -138,7 +135,6 @@
     </div>
     </section>
 
-    <!-- PRISM SECTION -->
     <section class="app-section" id="section-prism">
     <div class="app-body prism-body">
         <main class="content">
@@ -146,7 +142,7 @@
 
                 <div class="panel prism-settings-panel">
                     <h3 class="panel-title">Prism Settings</h3>
-                    <p class="panel-sub">Global to the Prism tab — shared by both calculators below.</p>
+                    <p class="panel-sub">Global to the Prism tab, shared by both calculators below.</p>
 
                     <label class="field-label">Prism Per Cycle <span class="hint">amount gained each cycle</span></label>
                     <input id="prismPerCycleInput" class="input" type="text" value="0" />
@@ -206,59 +202,51 @@
     </section>
 
     <footer class="app-footer">
-        <span>Rune Simulator — client-side only.</span>
+        <span>Rune Simulator. Runs entirely in your browser.</span>
         <span class="footer-credit">Made by furyfoxIII</span>
     </footer>
 
     <div class="notice-bar">
         <span class="notice-icon">ⓘ</span>
-        <span>If there’s a new update (a change to the base chances, or new runes), send me a message on Discord with the changed values/new runes: <strong>furyfoxiii</strong></span>
+        <span>If there's a new update (a change to the base chances, or new runes), send me a message on Discord with the changed values/new runes: <strong>furyfoxiii</strong></span>
     </div>
 
 </div>
 
-<!-- Big number library -->
 <script src="lib/bignumber.min.js"></script>
 
-<!-- Config -->
 <script src="js/config.js"></script>
 
-<!-- Data -->
 <script src="js/data/runes.js"></script>
 <script src="js/data/runeColors.js"></script>
-<script src="js/data/runeLevels.js"></script>
+<script src="js/data/gameLevels.js"></script>
 
-<!-- Utils -->
 <script src="js/utils/format.js"></script>
 <script src="js/utils/rarityColor.js"></script>
 
-<!-- Engine -->
 <script src="js/engine/numbers.js"></script>
 <script src="js/engine/time.js"></script>
 <script src="js/engine/luck.js"></script>
 <script src="js/engine/pity.js"></script>
 <script src="js/engine/clones.js"></script>
 <script src="js/engine/variance.js"></script>
-<script src="js/engine/prediction.js"></script>
+<script src="js/engine/estimate.js"></script>
 <script src="js/engine/prism.js"></script>
 <script src="js/engine/leveling.js"></script>
 
-<!-- State -->
 <script src="js/state/appState.js"></script>
 
-<!-- UI -->
 <script src="js/ui/sectionTabs.js"></script>
 <script src="js/ui/tabs.js"></script>
 <script src="js/ui/realmSelector.js"></script>
 <script src="js/ui/openingRuneSelector.js"></script>
 <script src="js/ui/playerInputs.js"></script>
 <script src="js/ui/dropList.js"></script>
-<script src="js/ui/predictionPanel.js"></script>
+<script src="js/ui/estimatePanel.js"></script>
 <script src="js/ui/openingInfoPanel.js"></script>
 <script src="js/ui/prismPanel.js"></script>
 <script src="js/ui/levelingPanel.js"></script>
 
-<!-- Main -->
 <script src="js/main.js"></script>
 
 </body>

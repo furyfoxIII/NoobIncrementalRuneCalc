@@ -1,6 +1,3 @@
-/*
- * economyPanel.js — currency calculator UI.
- */
 (function () {
     window.RS = window.RS || {};
 

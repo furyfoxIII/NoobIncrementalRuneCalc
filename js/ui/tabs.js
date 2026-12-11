@@ -1,6 +1,3 @@
-/*
- * tabs.js — switch between Opening and Leveling tabs.
- */
 (function () {
     window.RS = window.RS || {};
 

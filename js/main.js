@@ -1,7 +1,3 @@
-/*
- * main.js — initializes the app, connects UI components, and coordinates
- * updates when state changes.
- */
 (function () {
     document.addEventListener("DOMContentLoaded", function () {
         RS.SectionTabs.init();
@@ -10,13 +6,11 @@
         RS.OpeningRuneSelector.init();
         RS.PlayerInputs.init();
         RS.DropList.render();
-        RS.PredictionPanel.init();
+        RS.EstimatePanel.init();
         RS.OpeningInfoPanel.showPlaceholder();
         RS.PrismPanel.init();
         RS.LevelingPanel.init();
 
-        // Re-render everything whenever state changes (realm, rune, bulk,
-        // speed, luck, ...). Keeps every panel in sync without manual wiring.
         RS.AppState.onChange(function () {
             RS.SectionTabs.sync();
             RS.RealmSelector.sync();

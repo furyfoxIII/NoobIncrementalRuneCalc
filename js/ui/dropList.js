@@ -1,11 +1,3 @@
-/*
- * dropList.js — compact live list of all drops for the current Opening
- * Rune: colored rune name, "1/X" odds, and a rounded time-pill showing
- * average time to get one copy. Recomputes in real time whenever Bulk,
- * Speed, or Luck change. The 1/X shown and the
- * time pill both come from the same (active) odds model. Also feeds the Prediction panel's target-rune
- * selector.
- */
 (function () {
     window.RS = window.RS || {};
 
@@ -22,20 +14,16 @@
         container.innerHTML = "";
 
         rune.drops.forEach(function (drop) {
-            // Odds shown are the ones the time pill is computed from, so
-            // 1/X and the time always agree.
             var rawDenom = RS.Luck.effectiveDenominator(drop, luck);
             var denom = RS.Luck.normalizedDenominator(drop, luck, rune);
             var atCap = RS.Luck.isAtCap(drop, luck);
             var isNoobinial = drop.type === "Noobinial";
             var nameStyle = RS.RarityColor.styleForDrop(drop);
 
-            var expectedTrials = RS.Prediction.expectedTrialsPerSuccess(drop, luck, rune, bulk);
+            var expectedTrials = RS.Estimate.expectedTrialsPerSuccess(drop, luck, rune, bulk);
             var avgSeconds = runesPerSecond.gt(0) ? expectedTrials.div(runesPerSecond) : new BigNumber(Infinity);
             var avgTimeText = formatAvgTime(avgSeconds);
 
-            // When the table's shared roll is lowering this drop's odds
-            // (see Luck.normalizedChance), show the raw odds beside them.
             var rawNote = "";
             if (RS.Luck.isContended(drop, luck, rune) && denom.isFinite() && denom.gt(0) &&
                 denom.div(rawDenom).minus(1).abs().gt(0.0005)) {
@@ -70,17 +58,17 @@
             container.appendChild(row);
         });
 
-        DropList.rebuildPredictSelector(rune);
+        DropList.rebuildEstimateSelector(rune);
     };
 
     function formatAvgTime(seconds) {
-        if (!seconds.isFinite()) return "—";
+        if (!seconds.isFinite()) return "-";
         if (seconds.lt(1)) return "Instant";
         return RS.Format.duration(seconds);
     }
 
-    DropList.rebuildPredictSelector = function (rune) {
-        var el = document.getElementById("predictRuneSelector");
+    DropList.rebuildEstimateSelector = function (rune) {
+        var el = document.getElementById("estimateRuneSelector");
         var prevValue = el.value;
         el.innerHTML = "";
         rune.drops.forEach(function (drop, i) {

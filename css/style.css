@@ -27,8 +27,6 @@ html, body {
     flex-direction: column;
 }
 
-/* ---------- Notice bar ---------- */
-
 .notice-bar {
     display: flex;
     align-items: center;
@@ -51,8 +49,6 @@ html, body {
 .notice-icon {
     color: var(--accent);
 }
-
-/* ---------- Header ---------- */
 
 .app-header {
     display: flex;
@@ -92,9 +88,6 @@ html, body {
     0%, 100% { box-shadow: 0 0 0 1px rgba(69,200,255,0.25), 0 0 18px -6px rgba(69,200,255,0.35); }
     50%      { box-shadow: 0 0 0 1px rgba(69,200,255,0.4), 0 0 28px -4px rgba(69,200,255,0.55); }
 }
-
-/* ---------- Section tabs (Rune / Prism, in place of the old static
-   brand wordmark) ---------- */
 
 .section-tabs {
     display: flex;
@@ -156,8 +149,6 @@ html, body {
     color: #05131f;
 }
 
-/* ---------- Body layout ---------- */
-
 .app-body {
     flex: 1;
     display: grid;
@@ -181,8 +172,6 @@ html, body {
     gap: 14px;
     min-width: 0;
 }
-
-/* ---------- Panels ---------- */
 
 .panel {
     background: linear-gradient(180deg, var(--bg-panel-raised), var(--bg-panel));
@@ -211,8 +200,6 @@ html, body {
 
 .panel-sub:empty { display: none; }
 
-/* ---------- Forms ---------- */
-
 .field-label {
     display: flex;
     align-items: baseline;
@@ -235,11 +222,7 @@ html, body {
 }
 
 .field-label .stat-label {
-    /* Bulk/Speed/Luck (and their f./p. variants) read as "Rune Bulk",
-       "F.Rune Bulk", "P.Rune Bulk" -- title case, not shouted uppercase
-       like the rest of the field labels, so the P./F. prefix reads
-       cleanly as a single capital letter rather than blending into
-       an all-caps word. */
+
     text-transform: none;
     white-space: nowrap;
 }
@@ -297,8 +280,6 @@ select.input {
 
 .btn-primary:hover { filter: brightness(1.08); }
 
-/* ---------- Cost / rate displays ---------- */
-
 .cost-display, .rate-display {
     margin-top: 10px;
     padding: 8px 11px;
@@ -321,8 +302,6 @@ select.input {
     color: var(--text-muted);
     font-family: var(--font-body);
 }
-
-/* ---------- Tables ---------- */
 
 .table-wrap { overflow-x: auto; }
 
@@ -388,8 +367,6 @@ select.input {
     margin-left: 5px;
 }
 
-/* ---------- Opening tab layout ---------- */
-
 .opening-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
@@ -397,11 +374,9 @@ select.input {
     gap: 14px;
 }
 
-.prediction-panel { grid-column: 1; grid-row: 1; }
+.estimate-panel { grid-column: 1; grid-row: 1; }
 .opening-info-panel { grid-column: 1; grid-row: 2; }
 .drop-list-panel { grid-column: 2; grid-row: 1 / span 2; }
-
-/* ---------- Prism tab layout ---------- */
 
 .prism-body { grid-template-columns: 1fr; }
 .prism-body .content { max-width: 1100px; }
@@ -456,8 +431,6 @@ select.input {
     font-size: 10px;
 }
 
-/* ---------- Compact rune list (Drop Table replacement) ---------- */
-
 .rune-list {
     display: flex;
     flex-direction: column;
@@ -491,9 +464,7 @@ select.input {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    /* padding + matching negative margin gives the glow room to fade out
-       before it hits the overflow:hidden edge, instead of being clipped
-       into a hard-edged rectangle */
+
     padding: 18px;
     margin: -18px;
 }
@@ -516,8 +487,6 @@ select.input {
     border-radius: 999px;
     padding: 3px 10px;
 }
-
-/* ---------- Opening Info panel (black square) ---------- */
 
 .opening-info-panel {
     background: var(--bg-void);
@@ -547,8 +516,7 @@ select.input {
 }
 
 .opening-info-body {
-    /* Stats on the left, the "what you'd also collect" list on the right,
-       so the whole panel fits on screen without scrolling. */
+
     display: grid;
     grid-template-columns: minmax(0, 340px) max-content;
     justify-content: center;
@@ -576,12 +544,7 @@ select.input {
 }
 
 .opening-info-list {
-    /* A real two-column grid (not per-row flex) so the count and name
-       columns line up across every row, no matter how much their widths
-       vary from row to row -- e.g. "x2M" next to "x428.094DVt", or a
-       4-char drop name next to a 17-char one. Sizing to the worst-case
-       row on the fly (max-content) means this doesn't need re-tuning
-       every time the drop table's longest name/number changes. */
+
     margin-top: 0;
     display: grid;
     grid-template-columns: max-content max-content;
@@ -593,10 +556,7 @@ select.input {
 }
 
 .opening-info-row {
-    /* display:contents dissolves this wrapper so its two children (count,
-       name) become direct items of the .opening-info-list grid above --
-       that's what makes cross-row column alignment possible. Inheritable
-       properties like font-size still cascade to the children normally. */
+
     display: contents;
     font-size: 12.5px;
 }
@@ -617,8 +577,6 @@ select.input {
     text-overflow: ellipsis;
     max-width: 240px;
 }
-
-/* ---------- Result boxes ---------- */
 
 .result-box {
     margin-top: 10px;
@@ -647,18 +605,11 @@ select.input {
 .result-row.warn { border-color: var(--amber); }
 .result-row.warn .value { color: var(--amber); }
 
-/* ---------- Tab panels ---------- */
-
 .tab-panel { display: none; flex-direction: column; gap: 14px; }
 .tab-panel.active { display: flex; }
 
-/* ---------- Top-level sections (Rune / Prism) ---------- */
-
 .app-section { display: none; }
 .app-section.active { display: block; }
-
-
-/* ---------- Footer ---------- */
 
 .app-footer {
     padding: 8px 24px 10px;
@@ -682,22 +633,18 @@ select.input {
     opacity: 0.6;
 }
 
-/* ---------- Responsive ---------- */
-
 @media (max-width: 900px) {
     .app-body { grid-template-columns: 1fr; }
     .sidebar { position: static; }
     .opening-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
     .opening-info-body { grid-template-columns: 1fr; row-gap: 12px; }
     .opening-info-list { justify-content: center; }
-    .prediction-panel, .opening-info-panel, .drop-list-panel { grid-column: 1; grid-row: auto; }
+    .estimate-panel, .opening-info-panel, .drop-list-panel { grid-column: 1; grid-row: auto; }
     .prism-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
     .prism-settings-panel, .prism-income-panel, .prism-sustain-panel { grid-column: 1; grid-row: auto; }
     .timeframe-row { grid-template-columns: 1fr; }
     .app-header { flex-direction: column; align-items: flex-start; gap: 14px; }
 }
-
-/* ---------- Accessibility ---------- */
 
 :focus-visible {
     outline: 2px solid var(--accent);
@@ -717,7 +664,6 @@ select.input {
     opacity: 0.85;
 }
 
-/* Raw (pre-contention) odds shown beside the adjusted 1/X in the drop list */
 .rune-row-raw {
     font-family: var(--font-mono);
     font-size: 10px;
@@ -725,8 +671,6 @@ select.input {
     margin-left: 8px;
     white-space: nowrap;
 }
-
-/* ---------- Leveling tab ---------- */
 
 .leveling-grid {
     display: grid;
@@ -767,8 +711,6 @@ select.input {
     margin-bottom: 6px;
 }
 .level-gap { text-align: center; color: var(--text-faint); }
-.level-est { color: var(--amber); font-size: 10.5px; }
-.level-known { color: var(--text-faint); font-size: 10.5px; }
 
 @media (max-width: 900px) {
     .leveling-grid { grid-template-columns: 1fr; }
